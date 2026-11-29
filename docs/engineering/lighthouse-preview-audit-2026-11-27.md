@@ -155,3 +155,48 @@ The verification workflow for commit `105109492230423700350c9be6dca44b6a67ead2` 
 - The Modern Web Guidance legacy scan still completed with zero findings across 137 files, 52 rules, and 38 guides, but it does not override the failed build check.
 
 Do not merge PR #20 while this required build check is red. Next diagnostic should compare the same commit with the supported Webpack build path (`next build --webpack`) in an isolated CI run and compare with Vercel's deployment build logs. Do not change the application's font declarations or switch the project-wide build command until that controlled comparison establishes whether this is Turbopack-specific and whether the deployed preview uses a different builder. No code/configuration change was made in response to this failure.
+
+
+
+## Latest preview verification — 29 November 2026, 08:31–08:33 UTC
+
+The latest preview for branch `chore/modern-web-guidance`, commit `b797b434071a3a1ef81630382c34b4e54ea64049`, is READY:
+
+- Preview: `https://yrdly-lppp7l4bw-calebs-projects-98954387.vercel.app/`
+- Vercel deployment: `dpl_9CnZsPsk6Xoc6fpFwocRqKFKwkSH`
+- Vercel build completed successfully in 34 seconds. It compiled successfully with Next.js 16.1.6 (Turbopack), passed TypeScript, generated all 32 static pages, and completed deployment.
+- GitHub Actions run `46242705395` passed all verification steps: frozen-lockfile install, TypeScript, attribution tests, lint, production build, and the Modern Web Guidance legacy scan.
+- This resolves the earlier build failure as a non-reproducing CI/build attempt on the latest head; it does not prove the earlier error's precise cause. No font or bundler configuration was changed to force the pass.
+
+### Fresh Lighthouse and rendered-page results
+
+Lighthouse 13.4.0 was run against this exact preview.
+
+| Metric | Mobile run A | Mobile run B | Desktop |
+|---|---:|---:|---:|
+| Performance | 59 | 71 | 99 |
+| First Contentful Paint | 1.25 s | 1.36 s | 0.33 s |
+| Largest Contentful Paint | 3.77 s | 3.69 s | 0.85 s |
+| Speed Index | 4.73 s | 2.93 s | 0.73 s |
+| Total Blocking Time | 3,692 ms | 725 ms | 0 ms |
+| Time to Interactive | 7.97 s | 8.13 s | 0.85 s |
+| Cumulative Layout Shift | 0 | 0 | 0 |
+
+Both mobile Lighthouse runs warned that the test device appeared to have a slower CPU than Lighthouse expects. The large TBT/score spread is therefore not a stable regression measurement. Desktop did not report a CPU calibration warning; it scored 99 with 100 accessibility and 100 best practices. The mobile LCP remains above the 2.5-second good threshold in these two runs. Treat these as diagnostic signals and repeat with a stable, calibrated device profile before accepting any score change.
+
+The independent rendered-page audit returned HTTP 200, the expected YRDLY title, description, canonical URL, Open Graph/Twitter metadata, seven images, and no broken resources or links. Its separate browser profile reported LCP 1.3 s and TTI 1.27 s; this is a different measurement system/profile and must not be blended with Lighthouse readings. The rendered-page audit reported a resource parsing error ("The given token cannot be inserted here", status 501); investigate only if it is reproducible in a normal browser, because the page itself rendered and the audit reported no broken resources.
+
+### Main-thread and network attribution
+
+- Mobile LCP continues to be the hero H1, selector `main#main-content > section.home-hero > div.hero-copy > h1`, not the editorial image.
+- The second mobile trace's LCP breakdown reported about 61 ms TTFB and 391 ms element-render delay. The critical network chain reached `57dc28f7118abe14-s.5a75f564.woff2` at about 585 ms, discovered through `17cd016ff756c917.css`. This warrants inspection of generated font CSS and actual computed hero font/weight; it does not establish that the font is the sole LCP cause.
+- The mobile trace attributed about 1.54 seconds of boot-up time to scripts. Major entries included first-party `5632132ab5090cd6.js` (~499 ms), AdSense managed script (~457 ms), Google Ads measurement (~276 ms), and first-party `139b8d6110c534ba.js` (~212 ms). A separate run attributed a 193 ms long task to the `5632132ab5090cd6.js` chunk and another 186 ms task to `393f4f96a711cf90.js`.
+- Lighthouse estimated about 289–290 KiB unused JavaScript. AdSense and Google Ads measurement account for the largest reported third-party opportunities; a first-party chunk `02ae7c5dcaa24d69.js` was also reported as almost entirely unused in this navigation trace. These findings do not establish that removing or delaying any script is safe.
+- Source inspection of `app/layout.tsx` and its global client components confirms the global theme provider, acquisition bridge, marketing traffic tracker, cookie consent, and Vercel Analytics. The layout also includes Google Ads measurement and legacy AdSense scripts when GTM mode is not enabled. These source modules are candidates for bundle attribution, but the available Lighthouse output does not map the emitted chunk hashes to exact modules.
+- The latest desktop trace attributed about 118 ms to first-party `5632132ab5090cd6.js` and about 59 ms to `139b8d6110c534ba.js`, with zero TBT. This reinforces that the mobile execution cost is the priority.
+
+### Next action and guardrails
+
+Obtain the generated Next.js build manifests/module statistics or a browser Performance trace with usable source maps for the first-party chunks. Inspect the generated font CSS and the hero's computed font/weight. Then select one proven below-the-fold or non-critical first-party component for a narrow code-splitting/defer experiment, if the trace supports it. Re-run at least three calibrated mobile Lighthouse runs on the same preview and compare medians.
+
+Do not change Google Ads, AdSense, consent, attribution, analytics, Cloudflare protections, or font declarations based only on these traces. No source-code optimization was made in this measurement pass. The preview is not production; PR #20 remains open and unmerged, and no production deployment was performed.
