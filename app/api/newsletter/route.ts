@@ -8,7 +8,6 @@ const newsletterSchema = z.object({
   email: z.string().trim().toLowerCase().email('Please enter a valid email address'),
   source: z.enum(['newsletter-signup', 'homepage']).default('newsletter-signup'),
 });
-
 // Re-use the same Supabase-backed rate limit pattern as register-v2:
 // max 5 newsletter signups per IP per event window ('newsletter' as the eventId key)
 const RATE_LIMIT_MAX = 5;
@@ -17,8 +16,7 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
 
-    // Validate the request body
-    const validatedData = newsletterSchema.parse(body);
+    // Validate the request body    const validatedData = newsletterSchema.parse(body);
     const { email, source } = validatedData;
 
     // ── IP Rate Limiting ──────────────────────────────────────────────────────
@@ -27,10 +25,52 @@ export async function POST(request: NextRequest) {
       const ip = (
         forwardedFor
           ? forwardedFor.split(',')[0].trim()
-          : request.headers.get('x-real-ip') || 'unknown'
-      ).substring(0, 45);
+          : request.headers.get('x-real-ip') || 'unknown'      ).substring(0, 45);
 
       const rateLimitCount = await checkRateLimit(ip, 'newsletter');
       if (rateLimitCount >= RATE_LIMIT_MAX) {
         return NextResponse.json(
- ���q�^
+          { success: false, message: 'Too many requests. Please try again later.' },
+          { status: 429 }
+        );
+      }
+      await recordRateLimit(ip, 'newsletter');    } catch (rlError) {
+      console.warn('Rate limiting non-fatal error:', rlError);
+    }
+
+    let contactId: string | null;
+    try {
+      contactId = await subscribeNewsletterContact(email);
+    } catch (error) {
+      console.error('Failed to save newsletter subscription:', error);
+      return NextResponse.json(        { success: false, message: 'We couldn’t add you to the list. Please try again, or contact support@yrdly.ng.' },
+        { status: 503 }
+      );
+    }
+
+    if (contactId) await sendWelcomeEmail({ email, source }, contactId);
+
+    return NextResponse.json(
+      {
+        success: true,        message: 'Thanks for your request. If you previously unsubscribed and want to rejoin, email support@yrdly.ng.',
+      },
+      { status: 200 }
+    );
+  } catch (error) {
+    console.error('Newsletter signup error:', error);
+
+    if (error instanceof z.ZodError) {
+      return NextResponse.json(
+        {          success: false,
+          message: 'Invalid email address',
+          errors: error.issues,
+        },
+        { status: 400 }
+      );
+    }
+
+    return NextResponse.json(
+      { success: false, message: 'Failed to subscribe. Please try again later.' },      { status: 500 }
+    );
+  }
+}
