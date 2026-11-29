@@ -7,6 +7,7 @@ const newsletterSchema = z.object({
 });
 
 export type NewsletterFormData = z.infer<typeof newsletterSchema>;
+
 interface NewsletterState {
   isLoading: boolean;
   isSuccess: boolean;
@@ -16,7 +17,8 @@ interface NewsletterState {
 
 export function useNewsletter() {
   const [state, setState] = useState<NewsletterState>({
-    isLoading: false,    isSuccess: false,
+    isLoading: false,
+    isSuccess: false,
     error: null,
     message: null,
   });
@@ -25,7 +27,8 @@ export function useNewsletter() {
     // Reset state
     setState({
       isLoading: true,
-      isSuccess: false,      error: null,
+      isSuccess: false,
+      error: null,
       message: null,
     });
 
@@ -34,7 +37,8 @@ export function useNewsletter() {
       const validatedData = newsletterSchema.parse({ email });
       
       // Make API request
-      const response = await fetch('/api/newsletter', {        method: 'POST',
+      const response = await fetch('/api/newsletter', {
+        method: 'POST',
         signal: AbortSignal.timeout(20000),
         headers: {
           'Content-Type': 'application/json',
@@ -44,6 +48,7 @@ export function useNewsletter() {
           source,
         }),
       });
+
       const data = await response.json();
 
       if (!response.ok || !data.success) {
@@ -52,7 +57,8 @@ export function useNewsletter() {
 
       setState({
         isLoading: false,
-        isSuccess: true,        error: null,
+        isSuccess: true,
+        error: null,
         message: data.message || 'Successfully subscribed!',
       });
 
@@ -61,7 +67,8 @@ export function useNewsletter() {
       
       if (error instanceof z.ZodError) {
         errorMessage = error.issues[0]?.message || 'Invalid email address';
-      } else if (error instanceof Error && error.name !== 'TimeoutError') {        errorMessage = error.message;
+      } else if (error instanceof Error && error.name !== 'TimeoutError') {
+        errorMessage = error.message;
       }
 
       setState({
@@ -70,7 +77,8 @@ export function useNewsletter() {
         error: errorMessage,
         message: null,
       });
-    }  };
+    }
+  };
 
   const reset = () => {
     setState({
@@ -80,6 +88,7 @@ export function useNewsletter() {
       message: null,
     });
   };
+
   return {
     ...state,
     subscribe,
