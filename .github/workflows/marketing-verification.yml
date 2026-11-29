@@ -25,6 +25,9 @@ jobs:
       - run: pnpm test:attribution
       - run: pnpm lint
       - run: pnpm build
+      - name: Diagnostic — compare supported Webpack production builder
+        if: always()
+        run: pnpm exec next build --webpack
       - name: Scan legacy web patterns with Google Modern Web Guidance
         if: always()
         run: |
