@@ -125,3 +125,21 @@ The trace gives more useful attribution than the earlier summaries:
 Do not change ad/measurement code, remove consent or acquisition functionality, or rewrite the hero. Obtain a production build profile or browser Performance trace with source maps for the two first-party chunks, then attribute their execution to actual modules and long tasks. Separately inspect generated font CSS to verify the hero font's preload/discovery path. Only then split or defer a demonstrably below-the-fold client component, or adjust a verified font preload. Re-run at least three clean mobile Lighthouse tests and compare the median before accepting a change.
 
 No code changes were made in this profiling pass because the available reports identify emitted chunks but do not provide their source-module mapping. No production deployment, PR merge, Cloudflare change, or paid-ad/measurement change was made.
+
+
+## Source-level follow-up — 29 November 2026
+
+A source inspection of the current PR branch confirms the following:
+
+- `app/layout.tsx` loads Google `Fraunces` with weights 300, 400, 600, and 700 in normal and italic styles, and `Work Sans` with weights 300, 400, 500, 600, and 700. Both font variables are attached to the document body, so their generated CSS/font assets are available across the marketing site.
+- A static scan of explicit declarations in `app/astra.css` and `app/globals.css` found use of weights 400, 500, 600, and 700; it found no explicit 300 declaration in those two stylesheets. This is not yet proof that weight 300 is unused: utility classes, component styles, and dynamically composed classes still need a repository-wide scan. Italic styling is used in the homepage and other editorial copy, so removing italic Fraunces without a complete audit would risk visual regressions.
+- The root layout globally mounts the theme provider, acquisition bridge, marketing traffic tracker, cookie consent, and Vercel Analytics. The first four have client-side code; the traffic tracker and acquisition bridge perform work from effects, while cookie consent also owns visible state. This confirms they are valid bundle-inspection candidates, but source inspection alone does not establish which emitted chunk contains them or whether moving them improves LCP.
+- The homepage's discovery browser is a client component with filtering state and event loading; the existing implementation already defers the events API request until the Events tab is selected. The homepage also mounts a client newsletter form and install-instructions tabs. These should be evaluated individually rather than removing useful interactions wholesale.
+
+### Decision after source inspection
+
+Do not change font weights or global providers yet. The source scan narrows the font investigation but does not replace inspecting Next.js's generated font CSS, preload links, and the exact hero's computed font/weight. The two Lighthouse chunk hashes still cannot be mapped to source modules from the available trace and repository source alone. A production build artifact with webpack/Turbopack module statistics or a browser Performance trace with usable source maps is still required before a safe code-level split can be selected.
+
+The Vercel preview associated with the current PR was reported Ready by the Vercel GitHub integration on 29 November. A later deployment attempt was separately rejected by Vercel's free-plan daily deployment limit; do not assume that attempt produced a new preview. Continue using the already-ready preview and avoid unnecessary redeployments.
+
+No application code, font configuration, analytics, consent, acquisition, or advertising behavior was changed during this source inspection.
