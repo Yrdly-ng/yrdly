@@ -218,3 +218,39 @@ A narrowly scoped diagnostic was added to the PR workflow on commit `e947373a38a
 - If the Webpack diagnostic passes, review the resulting output and verify Vercel can use the same supported builder before considering a project build-command change. Keep the ordinary Turbopack build failure visible until a deliberate, reviewed resolution is made.
 - If Webpack also fails, inspect the exact font loader and environment mismatch rather than changing weights or silently replacing fonts.
 - Do not merge while the normal required build step is red. Do not deploy production or alter fonts, ads, analytics, consent, acquisition, attribution, or Cloudflare protections as part of this diagnostic.
+
+
+## Latest PR-head preview recheck — 29 November 2026, 09:01–09:02 UTC
+
+The latest Vercel preview for the current PR head is READY:
+
+- Preview: https://yrdly-8b28d4pkw-calebs-projects-98954387.vercel.app/
+- Commit: f141a23a84f1dbae8b88842aae92e5d8ce28e041
+- Deployment: dpl_Djd9bneks734hYp5owrZeLwdqgvf
+
+The successful CI run 46244025266 tested the PR merge revision. Both the default Next.js 16.1.6 Turbopack production build and the isolated `next build --webpack` diagnostic completed successfully; TypeScript, 11/11 attribution tests, lint (0 errors; 19 warnings), and the Modern Web Guidance scan (0 findings across 137 files, 52 rules and 38 guides) also passed. The earlier font-loader failure did not reproduce. Keep the default build command unchanged; there is no evidence to justify switching builders.
+
+### Fresh Lighthouse 13.4 measurements on the current PR-head preview
+
+| Metric | Mobile run 1 | Mobile run 2 | Mobile run 3 | Desktop |
+|---|---:|---:|---:|---:|
+| Performance | 86 | 64 | 94 | 99 |
+| Accessibility | 100 | 100 | 100 | 100 |
+| Best Practices | 100 | 100 | 100 | 100 |
+| FCP | 1.4 s | 1.7 s | 1.2 s | 0.3 s |
+| LCP | 3.5 s | 2.9 s | 2.7 s | 0.9 s |
+| TBT | 210 ms | 4,020 ms | 170 ms | 0 ms |
+| CLS | 0 | 0 | 0 | 0 |
+| Speed Index | 3.4 s | 3.3 s | 1.9 s | 0.7 s |
+
+The mobile run with 4,020 ms TBT and one of the other mobile runs carried Lighthouse's slower-than-expected CPU calibration warning. The measurements are therefore highly variable; do not use the performance score or TBT spread as evidence of a code regression or improvement. The desktop result is stable-looking and strong. Mobile LCP remained above the 2.5-second good threshold in all three readings (2.7–3.5 s), while CLS remained zero. One additional mobile run on the preceding PR preview returned 94 performance, LCP 2.7 s and TBT 170 ms, but it is not the same deployment and must not be pooled into a formal median.
+
+Lighthouse again estimates approximately 297 KiB of unused JavaScript (about 150–170 ms estimated savings). This includes third-party advertising/measurement resources and first-party bundles. Paid-ad and measurement code remain untouched. Source-map/module attribution is still required before selecting a safe code-splitting target. The mobile LCP element remains the hero H1, not the editorial image; do not present hero-image lazy loading as an LCP fix.
+
+### Current decision
+
+- Build regression gate is green on this run; keep Turbopack as the default and retain the Webpack step as a comparison diagnostic for now.
+- Desktop performance/accessibility/best-practices scores are 99/100/100.
+- Mobile accessibility and best-practices are 100/100, but mobile LCP remains above 2.5 s and synthetic CPU calibration makes TBT/performance scores unreliable.
+- Next engineering step remains a source-mapped production profile of first-party JavaScript and inspection of generated font CSS. Do not change ads, measurement, consent, acquisition, Cloudflare, or font declarations without attribution evidence.
+- Preview only. No merge, production deployment, or production data change was made.
