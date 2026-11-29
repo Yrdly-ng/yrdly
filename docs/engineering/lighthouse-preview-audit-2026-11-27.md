@@ -200,3 +200,21 @@ The independent rendered-page audit returned HTTP 200, the expected YRDLY title,
 Obtain the generated Next.js build manifests/module statistics or a browser Performance trace with usable source maps for the first-party chunks. Inspect the generated font CSS and the hero's computed font/weight. Then select one proven below-the-fold or non-critical first-party component for a narrow code-splitting/defer experiment, if the trace supports it. Re-run at least three calibrated mobile Lighthouse runs on the same preview and compare medians.
 
 Do not change Google Ads, AdSense, consent, attribution, analytics, Cloudflare protections, or font declarations based only on these traces. No source-code optimization was made in this measurement pass. The preview is not production; PR #20 remains open and unmerged, and no production deployment was performed.
+
+
+## Reproduced Turbopack failure and isolated Webpack diagnostic — 29 November 2026
+
+The verification run for commit `eb565eb4595452904ab5f2d8129b90672de8d9c4` (GitHub run `46243187723`) reproduced the production-build failure:
+
+- Frozen install, TypeScript, attribution tests (11/11), and ESLint passed.
+- `pnpm build` failed in Next.js 16.1.6 Turbopack with 15 errors. The generated `next/font/google` CSS for Work Sans (and earlier Fraunces) could not resolve `@vercel/turbopack-next/internal/font/google/font`; the trace again reports `next/font/google queries have exactly one entry`.
+- The Modern Web Guidance scan still reported zero findings across 137 files, 52 rules, and 38 guides.
+- This is a reproducible CI failure. The prior Vercel preview being READY is not sufficient to override the red CI result; it may have been built under a different environment/cache/path.
+
+A narrowly scoped diagnostic was added to the PR workflow on commit `e947373a38abbf091922e6263cc3d7be29e074c9`: after the normal `pnpm build` step, the workflow now separately attempts `pnpm exec next build --webpack` under an `if: always()` step. This does not change `package.json`, the default build command, application font declarations, or Vercel project settings. It is a controlled comparison to establish whether the failure is specific to Turbopack. GitHub run `46244025266` was queued/in progress at the time of this update.
+
+### Decision gate
+
+- If the Webpack diagnostic passes, review the resulting output and verify Vercel can use the same supported builder before considering a project build-command change. Keep the ordinary Turbopack build failure visible until a deliberate, reviewed resolution is made.
+- If Webpack also fails, inspect the exact font loader and environment mismatch rather than changing weights or silently replacing fonts.
+- Do not merge while the normal required build step is red. Do not deploy production or alter fonts, ads, analytics, consent, acquisition, attribution, or Cloudflare protections as part of this diagnostic.
