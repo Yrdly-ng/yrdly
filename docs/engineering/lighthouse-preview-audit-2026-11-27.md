@@ -106,3 +106,22 @@ A new deployment of the current PR head was measured after the mobile hero-image
 The mobile headline LCP remains an open optimization item. The evidence does not justify changing the headline, font family, campaign-banner placement, paid-ad scripts, or measurement setup. The hero-image lazy-loading change should not be presented as a mobile LCP fix because the image is not the mobile LCP element. Keep the current implementation for review and profile the first-party JavaScript/render path with a more detailed browser trace before making a targeted code change.
 
 These are synthetic lab results, not field Core Web Vitals or a production release validation. No production deployment, PR merge, Cloudflare change, or paid-ad/measurement change was made.
+
+
+## Follow-up profiling — 29 November 2026, 08:20 UTC
+
+A further mobile Lighthouse performance trace on the same preview produced an LCP of **2.4 seconds** (compared with 3.17 seconds in the previous clean repeat). The H1 remains the LCP element. This is an encouraging run around the 2.5-second good threshold, but one lab run is not enough to claim a stable pass.
+
+The trace gives more useful attribution than the earlier summaries:
+
+- The longest critical network dependency chain reaches a locally hosted WOFF2 font at approximately 397 ms after navigation start. It is discovered through the small route CSS chunk. This makes font/CSS scheduling worth investigating, but does not prove that the font alone explains the remaining LCP time.
+- Three font files are preloaded early; another font file is discovered through CSS. Before changing font weights, subsets, or preload hints, confirm which family and weight the hero H1 actually uses and inspect the generated production font CSS.
+- Script execution is the larger main-thread concern in this run. Lighthouse attributes about 502 ms of boot-up work to first-party chunk `139b8d6110c534ba.js` and about 384 ms to first-party chunk `5632132ab5090cd6.js`. Google Ads measurement and AdSense scripts are also substantial contributors; leave them unchanged pending a separate consent/attribution review.
+- The root layout mounts several client-side components globally: the theme provider, acquisition bridge, marketing traffic tracker, cookie consent, and Vercel Analytics. The homepage also hydrates the header, discovery browser, newsletter form, and install-instructions tabs. These are concrete profiling candidates, not proof that any one component maps to a particular emitted chunk.
+- The browser-rendered HTML audit independently reported a mobile LCP of 924 ms and TTI of 1.48 s for its own browser profile. Its results differ materially from Lighthouse's simulated mobile profile; do not combine the two measurement systems as if they were the same test.
+
+### Next engineering action
+
+Do not change ad/measurement code, remove consent or acquisition functionality, or rewrite the hero. Obtain a production build profile or browser Performance trace with source maps for the two first-party chunks, then attribute their execution to actual modules and long tasks. Separately inspect generated font CSS to verify the hero font's preload/discovery path. Only then split or defer a demonstrably below-the-fold client component, or adjust a verified font preload. Re-run at least three clean mobile Lighthouse tests and compare the median before accepting a change.
+
+No code changes were made in this profiling pass because the available reports identify emitted chunks but do not provide their source-module mapping. No production deployment, PR merge, Cloudflare change, or paid-ad/measurement change was made.
