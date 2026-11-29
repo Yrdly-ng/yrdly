@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
         {
           success: false,
           message: 'Invalid email address',
-          errors: error.errors,
+          errors: error.issues,
         },
         { status: 400 }
       );

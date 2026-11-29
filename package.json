@@ -54,12 +54,12 @@
     "js-cookie": "^3.0.5",
     "jsqr": "^1.4.0",
     "lucide-react": "^0.454.0",
-    "next": "16.1.6",
+    "next": "16.4.6",
     "next-themes": "^0.4.6",
     "qrcode": "^1.5.4",
-    "react": "19.2.4",
+    "react": "19.2.9",
     "react-day-picker": "9.8.0",
-    "react-dom": "19.2.4",
+    "react-dom": "19.2.9",
     "react-hook-form": "^7.60.0",
     "react-resizable-panels": "^2.1.7",
     "recharts": "2.15.4",
@@ -78,12 +78,13 @@
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^5.1.3",
     "eslint": "9.39.1",
-    "eslint-config-next": "16.1.6",
+    "eslint-config-next": "16.4.6",
     "jsdom": "^28.0.0",
     "postcss": "^8.5",
     "tailwindcss": "^4.1.9",
     "tw-animate-css": "1.3.3",
     "typescript": "^5",
-    "vitest": "^4.0.18"
+    "vitest": "4.1.12",
+    "vite": "7.3.8"
   }
 }

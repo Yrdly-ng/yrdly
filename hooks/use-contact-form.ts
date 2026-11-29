@@ -65,7 +65,7 @@ export function useContactForm() {
       let errorMessage = 'Failed to send message. Please try again.';
       
       if (error instanceof z.ZodError) {
-        errorMessage = error.errors[0]?.message || 'Please check your input';
+        errorMessage = error.issues[0]?.message || 'Please check your input';
       } else if (error instanceof Error) {
         errorMessage = error.message;
       }

@@ -66,7 +66,7 @@ export function useNewsletter() {
       let errorMessage = 'Failed to subscribe. Please try again.';
       
       if (error instanceof z.ZodError) {
-        errorMessage = error.errors[0]?.message || 'Invalid email address';
+        errorMessage = error.issues[0]?.message || 'Invalid email address';
       } else if (error instanceof Error && error.name !== 'TimeoutError') {
         errorMessage = error.message;
       }

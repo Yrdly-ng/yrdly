@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
         { 
           success: false, 
           message: 'Please check your input and try again',
-          errors: error.errors 
+          errors: error.issues 
         },
         { status: 400 }
       );
