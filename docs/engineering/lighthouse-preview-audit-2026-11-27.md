@@ -72,3 +72,37 @@ The production audit also reported:
 - The live production page is not the PR preview. These findings are a baseline for a later controlled comparison after an explicitly approved production release.
 
 Paid-ad and measurement scripts remain untouched. No Cloudflare security configuration was changed.
+
+
+## Fresh preview validation — 29 November 2026
+
+A new deployment of the current PR head was measured after the mobile hero-image loading adjustment.
+
+- Preview: `https://yrdly-ayl64eapv-calebs-projects-98954387.vercel.app/`
+- Commit: `bb903c41c5e9ab75ac312aa1b5036dfa73916d43`
+- Lighthouse 13.4.0; performance-only repeat at 08:01 UTC, with no CPU-calibration warning.
+
+| Metric | Mobile | Desktop |
+|---|---:|---:|
+| Performance | 88 | 99 |
+| First Contentful Paint | 1.08 s | 0.33 s |
+| Largest Contentful Paint | 3.17 s | 0.89 s |
+| Total Blocking Time | 254 ms | 0 ms |
+| Speed Index | 1.78 s | 0.56 s |
+| Time to Interactive | 7.20 s | 0.89 s |
+| Cumulative Layout Shift | 0 | 0 |
+
+### Interpretation
+
+- The mobile LCP remains the hero headline, not the editorial image. Its measured LCP is still above the 2.5-second Core Web Vitals good threshold.
+- The LCP insight reported about 32 ms to first byte and 367 ms element-render delay. The insight did not expose a complete text-element timing breakdown, so do not attribute the entire 3.17 seconds to fonts or CSS.
+- Render-blocking CSS estimates about 140 ms of savings. This is a real but relatively small opportunity.
+- Unused-JavaScript estimates remain about 290 KiB. The largest resources are AdSense and Google Ads measurement; these were intentionally left unchanged. An app-owned chunk was also flagged, and the trace recorded six long tasks, including work attributed to Google measurement, AdSense, and one first-party chunk.
+- A further earlier mobile run on this same preview reported performance 55–56 and TBT around 5 seconds with a CPU-calibration warning. The clean repeat above returned performance 88 and TBT 254 ms without that warning. This spread demonstrates material lab-run variability; use repeated clean runs rather than a single score.
+- The latest desktop repeat is strong (99, LCP 0.89 s), so avoid broad CSS/font changes that could destabilize the desktop result.
+
+### Decision
+
+The mobile headline LCP remains an open optimization item. The evidence does not justify changing the headline, font family, campaign-banner placement, paid-ad scripts, or measurement setup. The hero-image lazy-loading change should not be presented as a mobile LCP fix because the image is not the mobile LCP element. Keep the current implementation for review and profile the first-party JavaScript/render path with a more detailed browser trace before making a targeted code change.
+
+These are synthetic lab results, not field Core Web Vitals or a production release validation. No production deployment, PR merge, Cloudflare change, or paid-ad/measurement change was made.
