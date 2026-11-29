@@ -8,7 +8,6 @@ const contactSchema = z.object({
   subject: z.string().optional(),
   message: z.string().min(10, 'Message must be at least 10 characters'),
 });
-
 export type ContactFormData = z.infer<typeof contactSchema>;
 
 interface ContactState {
@@ -17,7 +16,6 @@ interface ContactState {
   error: string | null;
   message: string | null;
 }
-
 export function useContactForm() {
   const [state, setState] = useState<ContactState>({
     isLoading: false,
@@ -27,8 +25,7 @@ export function useContactForm() {
   });
 
   const submitContact = async (formData: ContactFormData) => {
-    // Reset state
-    setState({
+    // Reset state    setState({
       isLoading: true,
       isSuccess: false,
       error: null,
@@ -37,8 +34,7 @@ export function useContactForm() {
 
     try {
       // Validate form data
-      const validatedData = contactSchema.parse(formData);
-      
+      const validatedData = contactSchema.parse(formData);      
       // Make API request
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -47,7 +43,6 @@ export function useContactForm() {
         },
         body: JSON.stringify(validatedData),
       });
-
       const data = await response.json();
 
       if (!response.ok) {
@@ -57,18 +52,16 @@ export function useContactForm() {
       setState({
         isLoading: false,
         isSuccess: true,
-        error: null,
-        message: data.message || 'Message sent successfully! We\'ll get back to you soon.',
+        error: null,        message: data.message || 'Message sent successfully! We\'ll get back to you soon.',
       });
 
     } catch (error) {
       let errorMessage = 'Failed to send message. Please try again.';
       
       if (error instanceof z.ZodError) {
-        errorMessage = error.errors[0]?.message || 'Please check your input';
+        errorMessage = error.issues[0]?.message || 'Please check your input';
       } else if (error instanceof Error) {
-        errorMessage = error.message;
-      }
+        errorMessage = error.message;      }
 
       setState({
         isLoading: false,
@@ -78,7 +71,6 @@ export function useContactForm() {
       });
     }
   };
-
   const reset = () => {
     setState({
       isLoading: false,
@@ -87,7 +79,6 @@ export function useContactForm() {
       message: null,
     });
   };
-
   return {
     ...state,
     submitContact,
