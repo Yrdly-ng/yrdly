@@ -143,3 +143,15 @@ Do not change font weights or global providers yet. The source scan narrows the 
 The Vercel preview associated with the current PR was reported Ready by the Vercel GitHub integration on 29 November. A later deployment attempt was separately rejected by Vercel's free-plan daily deployment limit; do not assume that attempt produced a new preview. Continue using the already-ready preview and avoid unnecessary redeployments.
 
 No application code, font configuration, analytics, consent, acquisition, or advertising behavior was changed during this source inspection.
+
+
+## CI build regression check — 29 November 2026
+
+The verification workflow for commit `105109492230423700350c9be6dca44b6a67ead2` completed with a failed `pnpm build` step (run 46242533235). Frozen-lockfile installation, TypeScript, attribution tests (11/11), and ESLint all passed. The failure is isolated to the production build under Next.js 16.1.6's default Turbopack builder:
+
+- Turbopack reported 24 errors while processing `next/font/google` for Fraunces (imported by `app/layout.tsx`).
+- The repeated resolver error is `Can't resolve '@vercel/turbopack-next/internal/font/google/font'`; the trace also reports `next/font/google queries have exactly one entry`.
+- This does not demonstrate that the font files or the selected weights are invalid. It is a bundler/module-resolution failure in the CI build environment.
+- The Modern Web Guidance legacy scan still completed with zero findings across 137 files, 52 rules, and 38 guides, but it does not override the failed build check.
+
+Do not merge PR #20 while this required build check is red. Next diagnostic should compare the same commit with the supported Webpack build path (`next build --webpack`) in an isolated CI run and compare with Vercel's deployment build logs. Do not change the application's font declarations or switch the project-wide build command until that controlled comparison establishes whether this is Turbopack-specific and whether the deployed preview uses a different builder. No code/configuration change was made in response to this failure.
