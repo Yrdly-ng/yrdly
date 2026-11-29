@@ -58,39 +58,4 @@ export function useContactForm() {
         isLoading: false,
         isSuccess: true,
         error: null,
-        message: data.message || 'Message sent successfully! We\'ll get back to you soon.',
-      });
-
-    } catch (error) {
-      let errorMessage = 'Failed to send message. Please try again.';
-      
-      if (error instanceof z.ZodError) {
-        errorMessage = error.errors[0]?.message || 'Please check your input';
-      } else if (error instanceof Error) {
-        errorMessage = error.message;
-      }
-
-      setState({
-        isLoading: false,
-        isSuccess: false,
-        error: errorMessage,
-        message: null,
-      });
-    }
-  };
-
-  const reset = () => {
-    setState({
-      isLoading: false,
-      isSuccess: false,
-      error: null,
-      message: null,
-    });
-  };
-
-  return {
-    ...state,
-    submitContact,
-    reset,
-  };
-}
+  ¶»§q«^

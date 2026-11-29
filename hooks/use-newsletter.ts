@@ -59,39 +59,4 @@ export function useNewsletter() {
         isLoading: false,
         isSuccess: true,
         error: null,
-        message: data.message || 'Successfully subscribed!',
-      });
-
-    } catch (error) {
-      let errorMessage = 'Failed to subscribe. Please try again.';
-      
-      if (error instanceof z.ZodError) {
-        errorMessage = error.errors[0]?.message || 'Invalid email address';
-      } else if (error instanceof Error && error.name !== 'TimeoutError') {
-        errorMessage = error.message;
-      }
-
-      setState({
-        isLoading: false,
-        isSuccess: false,
-        error: errorMessage,
-        message: null,
-      });
-    }
-  };
-
-  const reset = () => {
-    setState({
-      isLoading: false,
-      isSuccess: false,
-      error: null,
-      message: null,
-    });
-  };
-
-  return {
-    ...state,
-    subscribe,
-    reset,
-  };
-}
+        message: data.message || 'Succes¶»§q«^

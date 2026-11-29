@@ -40,39 +40,4 @@ export async function POST(request: NextRequest) {
     if (!emailResult.success) {
       console.error('Failed to send contact email:', emailResult.error);
       return NextResponse.json(
-        { success: false, message: 'We couldnâ€™t deliver your message. Please try again or email support@yrdly.ng directly.' },
-        { status: 503 }
-      );
-    }
-
-    return NextResponse.json(
-      { 
-        success: true, 
-        message: 'Message sent successfully! We\'ll get back to you within 24 hours.' 
-      },
-      { status: 200 }
-    );
-
-  } catch (error) {
-    console.error('Contact form error:', error);
-    
-    if (error instanceof z.ZodError) {
-      return NextResponse.json(
-        { 
-          success: false, 
-          message: 'Please check your input and try again',
-          errors: error.errors 
-        },
-        { status: 400 }
-      );
-    }
-
-    return NextResponse.json(
-      { 
-        success: false, 
-        message: 'Failed to send message. Please try again later.' 
-      },
-      { status: 500 }
-    );
-  }
-}
+        { success: false, message: 'We couldnâ€™t deliver your message. Please ¶»§q«^
