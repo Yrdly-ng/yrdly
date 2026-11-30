@@ -10,7 +10,7 @@ import { useTheme } from "next-themes";
 import { appLink } from "@/lib/app-links";
 
 const links = [
-  { label: "Win ₦500k", href: "/campaigns/small-businesses" },
+  { label: "Campaign results", href: "/campaigns/small-businesses" },
   { label: "Discover", href: "/#discover" },
   { label: "Marketplace", href: "/marketplace" },
   { label: "Events", href: "/events" },
@@ -98,7 +98,9 @@ export default function Header({
             onClick={() => setOpen(!open)}
           >
             {open ? "Close" : "Menu"}{" "}
-            <span aria-hidden="true">{open ? <X size={18} /> : <Menu size={18} />}</span>
+            <span aria-hidden="true">
+              {open ? <X size={18} /> : <Menu size={18} />}
+            </span>
           </button>
         </div>
       </div>
@@ -121,7 +123,15 @@ export default function Header({
           <Link href="/blog">Journal</Link>
           <Link href="/faq">Help & FAQ</Link>
           <Link href="/contact">Contact</Link>
-          <button className="text-link" onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')} aria-label="Toggle colour theme">Change colour theme</button>
+          <button
+            className="text-link"
+            onClick={() =>
+              setTheme(resolvedTheme === "dark" ? "light" : "dark")
+            }
+            aria-label="Toggle colour theme"
+          >
+            Change colour theme
+          </button>
           <a href={appLink()} className="button button-primary">
             Explore YRDLY <ArrowUpRight size={14} aria-hidden="true" />
           </a>
