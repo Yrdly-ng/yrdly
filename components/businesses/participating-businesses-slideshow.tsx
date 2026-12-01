@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import { appLink } from "@/lib/app-links";
 import { firstImage, locationLabel, type PublicBusiness } from "@/lib/public-types";
 
@@ -12,7 +12,7 @@ export function ParticipatingBusinessesSlideshow({
   businesses: PublicBusiness[];
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);\n  const [hovered, setHovered] = useState(false);\n  const [focused, setFocused] = useState(false);\n  const paused = userPaused || hovered || focused;
 
   useEffect(() => {
     if (paused || businesses.length < 2) return;
@@ -87,7 +87,7 @@ export function ParticipatingBusinessesSlideshow({
                 />
               ))}
             </div>
-            <button type="button" aria-label="Previous business" onClick={() => move(-1)}>
+            <button type="button" aria-label={userPaused ? "Resume slideshow" : "Pause slideshow"} onClick={() => setUserPaused((value) => !value)}>\n              {userPaused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}\n            </button>\n            <button type="button" aria-label="Previous business" onClick={() => move(-1)}>
               <ArrowLeft size={17} aria-hidden="true" />
             </button>
             <button type="button" aria-label="Next business" onClick={() => move(1)}>
