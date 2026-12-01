@@ -1,6 +1,7 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { campaignTouch, mergeTouch, parseRecord, rememberMarketingTouch, marketingSignupAttribution, appendMarketingOAuthAttribution, marketingOAuthAttribution } from './acquisition'
 import { readFileSync } from 'node:fs'
+import { reportMarketingNewAccount } from './signup-events'
 
 describe('privacy-bounded YRDLY acquisition tags', () => {
   it('recognizes explicit Instagram and TikTok campaign tags', () => {
@@ -121,5 +122,95 @@ describe('Google measurement privacy defaults', () => {
     expect(commands[2][2]).toMatchObject({analytics_storage: 'denied', ad_storage: 'denied'})
     expect(maskedPath('/marketplace/private-listing-id')).toBe('/marketplace/detail')
     expect(maskedPath('/auth/callback')).toBe('/other')
+  })
+})
+
+
+describe('marketing signup measurement consent', () => {
+  beforeEach(() => {
+    vi.stubEnv('NEXT_PUBLIC_POSTHOG_KEY', 'test-public-token')
+    vi.stubEnv('NEXT_PUBLIC_POSTHOG_HOST', 'https://us.i.posthog.com')
+  })
+
+  const userId = '123e4567-e89b-12d3-a456-426614174000'
+  const attribution = {
+    version: 1 as const,
+    first: { source: 'instagram', medium: 'social', campaign: 'profile_bio' },
+    last: { source: 'instagram', medium: 'social', campaign: 'profile_bio' },
+    captured_at: '2026-11-30T12:00:00.000Z',
+  }
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    vi.unstubAllEnvs()
+    vi.restoreAllMocks()
+  })
+
+  it('does not send Google Ads or PostHog signup events when optional measurement is declined', async () => {
+    const getItem = vi.fn(() => null)
+    const setItem = vi.fn()
+    const dataLayer: unknown[] = []
+    const fetchSpy = vi.fn()
+    vi.stubGlobal('window', {
+      location: { hostname: 'yrdly.ng' },
+      sessionStorage: { getItem, setItem },
+      crypto: { randomUUID: () => '00000000-0000-4000-8000-000000000000' },
+      dataLayer,
+    })
+    vi.stubGlobal('document', { cookie: 'yrdly_cookie_consent=false' })
+    vi.stubGlobal('fetch', fetchSpy)
+
+    await reportMarketingNewAccount(userId, 'email', attribution)
+
+    expect(setItem).not.toHaveBeenCalled()
+    expect(dataLayer).toHaveLength(0)
+    expect(fetchSpy).not.toHaveBeenCalled()
+  })
+
+  it('records the signup conversion after explicit measurement consent', async () => {
+    const getItem = vi.fn(() => null)
+    const setItem = vi.fn()
+    const dataLayer: unknown[] = []
+    const fetchSpy = vi.fn().mockResolvedValue({ ok: true })
+    vi.stubGlobal('window', {
+      location: { hostname: 'yrdly.ng' },
+      sessionStorage: { getItem, setItem },
+      crypto: { randomUUID: () => '00000000-0000-4000-8000-000000000000' },
+      dataLayer,
+    })
+    vi.stubGlobal('document', { cookie: 'yrdly_cookie_consent=true' })
+    vi.stubGlobal('fetch', fetchSpy)
+
+    await reportMarketingNewAccount(userId, 'email', attribution)
+
+    expect(setItem).toHaveBeenCalledWith('yrdly_marketing_signup_sent_' + userId, '1')
+    expect(dataLayer).toHaveLength(1)
+    expect(dataLayer[0]).toEqual(['event', 'conversion', {
+      send_to: 'AW-18468457055/8KtMCNjnzYEdEN-UueZE',
+      transaction_id: '00000000-0000-4000-8000-000000000000',
+    }])
+    expect(fetchSpy).toHaveBeenCalledTimes(1)
+    const request = fetchSpy.mock.calls[0][1] as RequestInit
+    const payload = JSON.parse(String(request.body))
+    expect(payload.event).toBe('account_created')
+    expect(payload.properties.acquisition_first_source).toBe('instagram')
+  })
+
+  it('fails closed when consent cookies conflict', async () => {
+    const fetchSpy = vi.fn()
+    const dataLayer: unknown[] = []
+    vi.stubGlobal('window', {
+      location: { hostname: 'yrdly.ng' },
+      sessionStorage: { getItem: () => null, setItem: vi.fn() },
+      crypto: { randomUUID: () => '00000000-0000-4000-8000-000000000000' },
+      dataLayer,
+    })
+    vi.stubGlobal('document', { cookie: 'yrdly_cookie_consent=true; yrdly_cookie_consent=false' })
+    vi.stubGlobal('fetch', fetchSpy)
+
+    await reportMarketingNewAccount(userId, 'email', attribution)
+
+    expect(dataLayer).toHaveLength(0)
+    expect(fetchSpy).not.toHaveBeenCalled()
   })
 })

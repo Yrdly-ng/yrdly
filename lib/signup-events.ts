@@ -1,4 +1,5 @@
 import type { MarketingSignupAttribution } from './acquisition';
+import { hasGoogleConsent } from './google-consent';
 
 // Public Google Ads conversion ID from the existing YRDLY tag.
 const GOOGLE_CONVERSION = 'AW-18468457055/8KtMCNjnzYEdEN-UueZE';
@@ -14,6 +15,7 @@ export async function reportMarketingNewAccount(
   attribution: MarketingSignupAttribution,
 ): Promise<void> {
   if (typeof window === 'undefined' ||
+      !hasGoogleConsent(document.cookie) ||
       !['yrdly.ng', 'www.yrdly.ng'].includes(window.location.hostname) ||
       !UUID.test(userId)) return;
   try {
