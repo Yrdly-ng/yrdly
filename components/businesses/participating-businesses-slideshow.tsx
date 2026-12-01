@@ -12,7 +12,10 @@ export function ParticipatingBusinessesSlideshow({
   businesses: PublicBusiness[];
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [userPaused, setUserPaused] = useState(false);\n  const [hovered, setHovered] = useState(false);\n  const [focused, setFocused] = useState(false);\n  const paused = userPaused || hovered || focused;
+  const [userPaused, setUserPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const paused = userPaused || hovered || focused;
 
   useEffect(() => {
     if (paused || businesses.length < 2) return;
@@ -37,11 +40,11 @@ export function ParticipatingBusinessesSlideshow({
     <section
       className="participating-showcase wrap"
       aria-label="Participating local businesses"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false);
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
       }}
     >
       <div className="participating-showcase-inner">
@@ -87,7 +90,10 @@ export function ParticipatingBusinessesSlideshow({
                 />
               ))}
             </div>
-            <button type="button" aria-label={userPaused ? "Resume slideshow" : "Pause slideshow"} onClick={() => setUserPaused((value) => !value)}>\n              {userPaused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}\n            </button>\n            <button type="button" aria-label="Previous business" onClick={() => move(-1)}>
+            <button type="button" aria-label={userPaused ? "Resume slideshow" : "Pause slideshow"} onClick={() => setUserPaused((value) => !value)}>
+              {userPaused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+            </button>
+            <button type="button" aria-label="Previous business" onClick={() => move(-1)}>
               <ArrowLeft size={17} aria-hidden="true" />
             </button>
             <button type="button" aria-label="Next business" onClick={() => move(1)}>
