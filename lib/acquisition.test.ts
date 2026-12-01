@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { campaignTouch, mergeTouch, parseRecord, rememberMarketingTouch, marketingSignupAttribution, appendMarketingOAuthAttribution, marketingOAuthAttribution } from './acquisition'
 import { readFileSync } from 'node:fs'
 import { reportMarketingNewAccount } from './signup-events'
@@ -127,6 +127,11 @@ describe('Google measurement privacy defaults', () => {
 
 
 describe('marketing signup measurement consent', () => {
+  beforeEach(() => {
+    vi.stubEnv('NEXT_PUBLIC_POSTHOG_KEY', 'test-public-token')
+    vi.stubEnv('NEXT_PUBLIC_POSTHOG_HOST', 'https://us.i.posthog.com')
+  })
+
   const userId = '123e4567-e89b-12d3-a456-426614174000'
   const attribution = {
     version: 1 as const,
@@ -137,6 +142,7 @@ describe('marketing signup measurement consent', () => {
 
   afterEach(() => {
     vi.unstubAllGlobals()
+    vi.unstubAllEnvs()
     vi.restoreAllMocks()
   })
 
