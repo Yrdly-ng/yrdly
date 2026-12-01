@@ -1,11 +1,11 @@
 import { ArrowDown, ArrowDownRight, ArrowUpRight } from "lucide-react";
-import { CampaignBanner } from "@/components/campaigns/CampaignBanner";
+import { ParticipatingBusinessesSlideshow } from "@/components/businesses/participating-businesses-slideshow";
 import Link from "next/link";
 import Image from "next/image";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { DiscoveryBrowser } from "@/components/discovery/discovery-browser";
-import { getPublicDiscovery } from "@/lib/public-discovery";
+import { getPublicDiscovery, getCampaignShowcaseBusinesses } from "@/lib/public-discovery";
 import { appLink } from "@/lib/app-links";
 import { NewsletterSignup } from "@/components/newsletter-signup";
 import { PwaInstallSection } from "@/components/PwaInstallSection";
@@ -16,12 +16,15 @@ import { BLOG_ARTICLES } from "./blog/articles-data";
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const discovery = await getPublicDiscovery();
+  const [discovery, participatingBusinesses] = await Promise.all([
+    getPublicDiscovery(),
+    getCampaignShowcaseBusinesses(),
+  ]);
   return (
     <>
       <Header />
       <main id="main-content">
-        <CampaignBanner />
+        <ParticipatingBusinessesSlideshow businesses={participatingBusinesses} />
         <section className="home-hero wrap">
           <div className="hero-copy">
             <p className="eyebrow">
