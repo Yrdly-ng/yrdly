@@ -1,8 +1,11 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { useState } from "react";
 import { appLink } from "@/lib/app-links";
+
+const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.yrdly";
+
 const instructions = {
   Android: [
     "Open app.yrdly.ng in Chrome and sign in.",
@@ -20,8 +23,10 @@ const instructions = {
     "Confirm to open YRDLY in its own window.",
   ],
 };
+
 export function PwaInstallSection() {
   const [tab, setTab] = useState<keyof typeof instructions>("Android");
+
   return (
     <section className="section wrap install-section">
       <div>
@@ -32,18 +37,31 @@ export function PwaInstallSection() {
           <em>In your pocket.</em>
         </h2>
         <p>
-          Open YRDLY in your browser, or add it to your home screen. Your
-          conversations, saved finds and next plans, all in one place.
+          Take YRDLY with you. Get the Android app from Google Play, or open
+          YRDLY in your browser and add it to your home screen.
         </p>
-        <a href={appLink()} className="text-link">
-          Open the web app <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
+        <div className="hero-actions">
+          <a
+            href={GOOGLE_PLAY_URL}
+            className="button button-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Get YRDLY on Google Play"
+          >
+            <Download size={15} aria-hidden="true" />
+            Get it on Google Play
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+          <a href={appLink()} className="text-link">
+            Open the web app <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        </div>
       </div>
       <div>
         <div
           className="install-tabs"
           role="group"
-          aria-label="Installation instructions"
+          aria-label="Web app installation instructions"
         >
           {(Object.keys(instructions) as Array<keyof typeof instructions>).map(
             (key) => (
@@ -57,7 +75,7 @@ export function PwaInstallSection() {
             ),
           )}
         </div>
-        <ol className="install-steps" aria-label={`${tab} installation`}>
+        <ol className="install-steps" aria-label={"Web app installation instructions for " + tab}>
           {instructions[tab].map((step) => (
             <li key={step}>{step}</li>
           ))}
