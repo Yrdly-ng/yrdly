@@ -4,7 +4,7 @@ import { ArrowUpRight, Download } from "lucide-react";
 import { useState } from "react";
 import { appLink } from "@/lib/app-links";
 
-const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.yrdly";
+const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.yrdly&utm_source=whatsapp&utm_campaign=android_launch_ng";
 
 const instructions = {
   Android: [
