@@ -2,6 +2,8 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { appLink } from "@/lib/app-links";
 
+const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.yrdly";
+
 export default function Footer() {
   return (
     <footer className="site-footer">
@@ -39,6 +41,13 @@ export default function Footer() {
           </nav>
           <div>
             <h2>Stay in the neighbourhood</h2>
+            <a
+              href={GOOGLE_PLAY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get YRDLY on Google Play <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
             <a
               href="https://www.instagram.com/yrdly.ng"
               target="_blank"
