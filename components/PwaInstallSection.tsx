@@ -45,6 +45,8 @@ export function PwaInstallSection() {
           <a
             href={GOOGLE_PLAY_URL}
             className="google-play-badge-link"
+            data-yrdly-event="google_play_badge_click"
+            data-yrdly-placement="homepage_install"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Get YRDLY on Google Play"
