@@ -2,7 +2,8 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { appLink } from "@/lib/app-links";
 
-const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.yrdly";
+const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.yrdly&utm_source=yrdly_website&utm_medium=website&utm_campaign=app_download";
+const GOOGLE_PLAY_BADGE = "https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png";
 
 export default function Footer() {
   return (
@@ -46,7 +47,13 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Get YRDLY on Google Play <ArrowUpRight size={14} aria-hidden="true" />
+              <img
+                src={GOOGLE_PLAY_BADGE}
+                alt="Get it on Google Play"
+                width={150}
+                height={45}
+                style={{ display: "block", width: 150, height: "auto" }}
+              />
             </a>
             <a
               href="https://www.instagram.com/yrdly.ng"
