@@ -1,10 +1,11 @@
 "use client";
 
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { appLink } from "@/lib/app-links";
 
-const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.yrdly";
+const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.yrdly&utm_source=yrdly_website&utm_medium=website&utm_campaign=app_download";
+const GOOGLE_PLAY_BADGE = "https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png";
 
 const instructions = {
   Android: [
@@ -48,9 +49,13 @@ export function PwaInstallSection() {
             rel="noopener noreferrer"
             aria-label="Get YRDLY on Google Play"
           >
-            <Download size={15} aria-hidden="true" />
-            Get it on Google Play
-            <ArrowUpRight size={14} aria-hidden="true" />
+            <img
+              src={GOOGLE_PLAY_BADGE}
+              alt="Get it on Google Play"
+              width={180}
+              height={54}
+              style={{ display: "block", width: 180, height: "auto" }}
+            />
           </a>
           <a href={appLink()} className="text-link">
             Open the web app <ArrowUpRight size={14} aria-hidden="true" />
