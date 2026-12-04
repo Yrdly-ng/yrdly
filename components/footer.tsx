@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { appLink } from "@/lib/app-links";
 
-const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.yrdly";
+const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.yrdly&utm_source=whatsapp&utm_campaign=android_launch_ng";
 
 export default function Footer() {
   return (
