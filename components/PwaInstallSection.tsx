@@ -44,7 +44,7 @@ export function PwaInstallSection() {
         <div className="hero-actions">
           <a
             href={GOOGLE_PLAY_URL}
-            className="button button-primary"
+            className="google-play-badge-link"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Get YRDLY on Google Play"
