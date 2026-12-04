@@ -44,6 +44,9 @@ export default function Footer() {
             <h2>Stay in the neighbourhood</h2>
             <a
               href={GOOGLE_PLAY_URL}
+              data-yrdly-event="google_play_badge_click"
+              data-yrdly-placement="footer"
+              aria-label="Get YRDLY on Google Play"
               target="_blank"
               rel="noopener noreferrer"
             >
