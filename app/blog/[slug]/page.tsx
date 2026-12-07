@@ -4,6 +4,9 @@ import Image from "next/image";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { BLOG_ARTICLES } from "../articles-data";
+import { getArticle } from "@/lib/blog-posts";
+
+export const revalidate = 300;
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -17,7 +20,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const article = BLOG_ARTICLES.find((a) => a.slug === slug);
+  const article = await getArticle(slug);
   if (!article) return {};
 
   return {
@@ -31,7 +34,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function BlogArticlePage({ params }: Props) {
   const { slug } = await params;
-  const article = BLOG_ARTICLES.find((a) => a.slug === slug);
+  const article = await getArticle(slug);
 
   if (!article) {
     notFound();

@@ -2,14 +2,18 @@ import Link from "next/link";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { ContentImage } from "@/components/discovery/content-image";
-import { BLOG_ARTICLES } from "./articles-data";
+import { getAllArticles } from "@/lib/blog-posts";
+
+export const revalidate = 300;
+
 export const metadata = {
   title: "The neighbourhood journal — YRDLY",
   description:
     "Local knowledge, community stories and practical guides for life around you.",
   alternates: { canonical: "/blog" },
 };
-export default function BlogPage() {
+export default async function BlogPage() {
+  const BLOG_ARTICLES = await getAllArticles();
   return (
     <>
       <Header />
