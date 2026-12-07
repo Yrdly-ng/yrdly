@@ -50,7 +50,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         {
           heading: "How Escrow Technology Bridges the Gap",
           body: [
-            "An escrow system acts as a neutral financial vault that holds payment funds securely during a transaction. When a buyer places an order on Yrdly, their payment is deposited into a licensed escrow account managed via our financial partners (Paystack & Payluk).",
+            "An escrow system acts as a neutral financial vault that holds payment funds securely during a transaction. When a buyer places an order on Yrdly, their payment is deposited into a licensed escrow account managed via our payment partner, Payluk.",
             "The seller receives immediate notification that funds are secured in escrow and proceeds to deliver the item or service. The funds remain locked until the buyer physical inspects the purchase and confirms satisfaction in the app.",
             "Once confirmed, the escrow vault automatically releases the money into the seller's bank payout balance. Neither party can cheat the other."
           ],
