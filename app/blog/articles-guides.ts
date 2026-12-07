@@ -259,4 +259,336 @@ export const GUIDE_ARTICLES: BlogArticle[] = [
         "Getting found locally is mostly about being clear, being visible and being trustworthy. Describe what you do, show real work, collect honest reviews and answer people quickly. Over time those habits build the reputation that brings customers back and sends their neighbours to you.",
     },
   },
+  {
+    slug: "how-to-take-phone-photos-that-help-your-listing-sell",
+    title: "How to Take Phone Photos That Help Your Listing Sell",
+    excerpt:
+      "You do not need a studio or a new phone. Simple lighting, background and angle habits that make second-hand items and handmade products look trustworthy.",
+    category: "Selling Guides",
+    readTime: "5 min read",
+    publishedAt: "December 7, 2026",
+    author: TEAM,
+    coverImage: "/images/market.jpg",
+    content: {
+      intro:
+        "Buyers decide whether to message you within a few seconds of looking at your photos. Dark, blurry or cluttered pictures make people assume the item is in poor condition, or that the seller is not serious. The good news is that a modest phone and a few habits are enough to take photos that earn trust.",
+      sections: [
+        {
+          heading: "Use daylight, not the flash",
+          body: [
+            "Natural light near a window or outdoors in the shade shows the real colour and condition of an item. The built-in flash flattens details, causes glare on screens and glossy surfaces, and often turns colours yellow or white.",
+            "If you must shoot indoors, switch on every light in the room and move the item next to a window. Avoid direct midday sun, which creates harsh shadows and bright patches.",
+          ],
+          keyTakeaway: "Good light does more for a photo than an expensive camera.",
+        },
+        {
+          heading: "Clear the background",
+          body: [
+            "Place the item on a plain surface such as a clean table, a bedsheet or the floor against a plain wall. Move unrelated objects out of the frame so the buyer looks at the product and not at your living room.",
+            "For small items like jewellery, make-up or phones, a sheet of plain paper or fabric underneath is enough.",
+          ],
+        },
+        {
+          heading: "Take a set, not a single picture",
+          body: [
+            "Photograph the front, back, sides and top. Add close-ups of labels, serial numbers, ports and buttons, and of any scratches, stains or wear. For electronics, include a photo of the screen switched on.",
+            "Showing flaws openly may feel strange, but it lowers the number of questions you have to answer and prevents arguments after the sale. A buyer who has seen the scratch cannot later say you hid it.",
+          ],
+        },
+        {
+          heading: "Keep the lens clean and the phone steady",
+          body: [
+            "Wipe the camera lens with a soft cloth before shooting, since fingerprints cause a hazy look. Hold the phone with both hands, tap the screen to focus on the item and take the picture at the same height as the item rather than from far above.",
+            "Show scale where it matters. Placing a common object such as a pen next to a small item, or taking one photo of furniture inside the room, helps a buyer judge the size.",
+          ],
+        },
+        {
+          heading: "Do not edit away the truth",
+          body: [
+            "Light cropping and a small brightness adjustment are fine. Heavy filters that change colours, or edits that hide damage, lead to disappointed buyers, returned items and disputes. Your photos should look like the item that will actually arrive.",
+          ],
+        },
+      ],
+      conclusion:
+        "Good listing photos are honest, bright and complete. Spend five extra minutes on light, background and angles and you will usually get more enquiries from serious buyers and fewer awkward questions after the sale.",
+    },
+  },
+  {
+    slug: "how-to-price-a-second-hand-item-in-nigeria",
+    title: "How to Price a Second-Hand Item in Nigeria",
+    excerpt:
+      "Price too high and nobody replies; price too low and you lose money. A simple method for finding a fair asking price for used goods.",
+    category: "Selling Guides",
+    readTime: "5 min read",
+    publishedAt: "December 7, 2026",
+    author: TEAM,
+    coverImage: "/images/market-2.jpg",
+    content: {
+      intro:
+        "Pricing is the part of selling that people find hardest. Everyone has an opinion about what their item is worth, but the buyer's opinion is the one that counts. A fair price is one that matches what similar items actually sell for, adjusted for condition, age and how quickly you need to sell.",
+      sections: [
+        {
+          heading: "Look at what similar items are asking",
+          body: [
+            "Search for the same model or a close match in your city and note the prices in several listings. Compare like with like: the same size, storage, year or brand, and a similar condition.",
+            "Remember that asking prices are not selling prices. Items that have been listed for weeks are often overpriced. Pay more attention to listings that have disappeared quickly.",
+          ],
+          keyTakeaway: "Compare what similar items are really selling for, not only what sellers hope to get.",
+        },
+        {
+          heading: "Adjust for condition and completeness",
+          body: [
+            "Be honest about the condition. An item in excellent shape with its original box, charger and receipt is worth more than the same item with scratches and no accessories. A missing part, a cracked corner or a weak battery should lower your price, and you should say so in your listing.",
+            "Age matters, particularly for electronics, where newer models quickly push older ones down in value.",
+          ],
+        },
+        {
+          heading: "Leave room to negotiate, but not too much",
+          body: [
+            "Most buyers in Nigeria expect to negotiate. Set your asking price a little above the lowest amount you will accept, so that a small discount still leaves you comfortable. A very inflated price discourages people from even starting a conversation.",
+            "Decide your lowest acceptable price before you meet or chat with anyone, and stick to it. This stops you from agreeing to a bad deal under pressure.",
+          ],
+        },
+        {
+          heading: "Consider how fast you need to sell",
+          body: [
+            "If you can wait, start slightly higher and reduce the price after a week or two if there is little interest. If you need cash quickly, price at the lower end of the range and say that you can complete the sale today.",
+          ],
+        },
+        {
+          heading: "Be careful with delivery and extra costs",
+          body: [
+            "Say clearly whether the price includes delivery. If a buyer is paying through a platform that charges a fee, check who pays it so there are no surprises when the money arrives.",
+          ],
+        },
+      ],
+      conclusion:
+        "Research a few comparable listings, adjust honestly for condition, leave a small negotiating margin and know your lowest price. That approach usually sells items faster than guessing, and it protects you from both overpricing and underselling.",
+    },
+  },
+  {
+    slug: "where-to-meet-buyers-and-sellers-safely",
+    title: "Where to Meet Buyers and Sellers Safely",
+    excerpt:
+      "Choosing the right place, time and company for a local handover can prevent most problems. A practical safety checklist for in-person deals.",
+    category: "Safety",
+    readTime: "5 min read",
+    publishedAt: "December 7, 2026",
+    author: TEAM,
+    coverImage: "/images/trust.jpg",
+    content: {
+      intro:
+        "Many local sales end with a handover in person. That is usually perfectly safe, but a few simple precautions make it safer still. The place you pick, the time of day and who knows where you are all make a difference.",
+      sections: [
+        {
+          heading: "Choose a public, busy place",
+          body: [
+            "Meet in a place with plenty of people and good lighting, such as a shopping mall, a bank lobby, a busy fuel station, a hotel reception or a well-known restaurant. Avoid isolated streets, empty buildings and private homes when you are meeting someone for the first time.",
+            "Suggest the place yourself. A buyer or seller who insists on an unusual location, or keeps changing the plan at the last minute, is giving you useful information.",
+          ],
+          keyTakeaway: "Public, well-lit and familiar beats private and convenient.",
+        },
+        {
+          heading: "Pick the time carefully",
+          body: [
+            "Arrange handovers during the day whenever possible. If an evening meeting cannot be avoided, choose a place that is open and busy at that hour. Allow enough time so that nobody feels rushed into a decision.",
+          ],
+        },
+        {
+          heading: "Tell someone and bring someone",
+          body: [
+            "Let a friend or family member know where you are going, who you are meeting and when you expect to be back. If possible, take someone with you, particularly for valuable items such as phones, laptops or generators.",
+            "Keep your phone charged and your location accessible to the person you told.",
+          ],
+        },
+        {
+          heading: "Check the item and the payment before you part with anything",
+          body: [
+            "Buyers should test the item on the spot: switch it on, try the buttons, and check serial numbers and accessories. Sellers should confirm that the payment has genuinely reached their account before handing over the item, and should never accept a screenshot as proof.",
+            "Where the platform offers payment protection, use it, so the money is held securely until the buyer confirms receipt.",
+          ],
+        },
+        {
+          heading: "Trust your instincts and be ready to walk away",
+          body: [
+            "If the meeting feels wrong, whether because the other person behaves strangely, pushes you to hurry or changes the agreed terms, it is fine to cancel. No deal is worth putting yourself at risk. Report anything suspicious to the platform and, where appropriate, to the police.",
+          ],
+        },
+      ],
+      conclusion:
+        "Safe handovers come from preparation: a busy place, daylight, a companion, and payment confirmed before the item changes hands. Follow those habits every time and most local deals will go smoothly.",
+    },
+  },
+  {
+    slug: "moving-to-a-new-neighbourhood-in-nigeria-how-to-settle-in",
+    title: "Moving to a New Neighbourhood in Nigeria: How to Settle In",
+    excerpt:
+      "New city, new estate, new school or a new job location. How to find reliable services, meet neighbours and feel at home faster.",
+    category: "Community",
+    readTime: "6 min read",
+    publishedAt: "December 7, 2026",
+    author: TEAM,
+    coverImage: "/images/hero-community.jpg",
+    content: {
+      intro:
+        "Whether you are relocating for work, starting at a university or simply moving across town, the first few weeks in a new area can feel unfamiliar. You do not know which market is cheapest, who repairs a generator reliably, or which road floods when it rains. Neighbours are usually the quickest source of that knowledge, and there are easy ways to start.",
+      sections: [
+        {
+          heading: "Sort out the essentials first",
+          body: [
+            "Note the nearest hospital or clinic, pharmacy, police station and fuel station. Find out how electricity and water work in your area, who your landlord or estate manager is, and how to reach them in an emergency.",
+            "Save these numbers in your phone and share the address and basic details with a trusted contact.",
+          ],
+        },
+        {
+          heading: "Meet neighbours in small, low-pressure ways",
+          body: [
+            "A simple greeting when you see people, or a short introduction when you move in, goes a long way. Ask for recommendations, such as where to buy fresh food, who does laundry, or which barber is good. People enjoy being asked for advice, and it quickly turns into familiarity.",
+            "Many estates and streets have resident groups or associations. Ask about dues, meetings and rules so you understand what is expected of you.",
+          ],
+          keyTakeaway: "Asking for advice is the easiest way to start a friendly relationship.",
+        },
+        {
+          heading: "Find reliable local services",
+          body: [
+            "Instead of choosing a stranger from the first search result, ask neighbours who they use for plumbing, electrical work, cleaning, repairs and deliveries. Recommendations from people who live nearby are more reliable than anonymous adverts.",
+            "Whenever possible, agree the price and the scope of work in writing before the job starts, and pay in stages for bigger jobs.",
+          ],
+        },
+        {
+          heading: "Learn the rhythm of the area",
+          body: [
+            "Spend a few days observing traffic, noise, market days and the times when roads are busiest. Learn which routes are safe at night and which areas to avoid. This knowledge helps you plan your day and keeps you safe.",
+          ],
+        },
+        {
+          heading: "Join local activities",
+          body: [
+            "Community events, religious gatherings, sports, clean-up days and market fairs are all good places to meet people. If you are using Yrdly, you can find neighbours, events and local sellers near you in one place.",
+          ],
+        },
+      ],
+      conclusion:
+        "Settling into a new area takes a little effort, but it pays off quickly. Cover the essentials, introduce yourself, ask for recommendations and take part in local life. Within a few weeks, the place that felt unfamiliar will start to feel like home.",
+    },
+  },
+  {
+    slug: "how-to-organise-a-community-event-on-a-small-budget",
+    title: "How to Organise a Community Event on a Small Budget",
+    excerpt:
+      "From a street clean-up to a market day or a football tournament: a step-by-step plan for organising a local event that people actually attend.",
+    category: "Events",
+    readTime: "6 min read",
+    publishedAt: "December 7, 2026",
+    author: TEAM,
+    coverImage: "/images/community-banner.jpg",
+    content: {
+      intro:
+        "Community events bring neighbours together, support local businesses and give young people something to be part of. They do not need to be expensive. What matters most is a clear purpose, a realistic plan and enough people to share the work.",
+      sections: [
+        {
+          heading: "Start with a clear purpose and a simple format",
+          body: [
+            "Decide what the event is for: a clean-up, a market day, a talent show, a football match, a free health check or a festive gathering. A simple idea executed well is better than an ambitious one that falls apart.",
+            "Write down the date, time, location, expected number of people and what a successful event looks like.",
+          ],
+        },
+        {
+          heading: "Get permission and sort out the location",
+          body: [
+            "Check whether you need approval from the estate association, a community leader, a school, a religious body or the local government. Confirm that the venue is available, safe and large enough, and that you know the rules about noise, parking and closing time.",
+            "Have a backup plan for rain or a last-minute change of venue.",
+          ],
+          keyTakeaway: "Permission, location and a backup plan are the three things that most often decide whether an event goes ahead.",
+        },
+        {
+          heading: "Build a small team and divide the work",
+          body: [
+            "Recruit a few reliable volunteers and give each person one clear responsibility, such as setup, registration, security, refreshments or cleaning up afterwards. Agree who makes decisions and who handles money.",
+            "Meet or message the team a few days before so everyone knows what to do on the day.",
+          ],
+        },
+        {
+          heading: "Keep the budget under control",
+          body: [
+            "List every expected cost: venue, sound, chairs, printing, refreshments, transport and any permits. Ask local businesses for support in return for a mention at the event, and consider small contributions or ticket sales if appropriate.",
+            "Keep a simple record of what comes in and goes out and share a short summary afterwards. Being open about money builds trust for your next event.",
+          ],
+        },
+        {
+          heading: "Spread the word",
+          body: [
+            "Tell people early and repeat the details: what, where, when and whether it is free. Use community groups, flyers at shops, word of mouth and local event listings. Share a reminder a day before.",
+          ],
+        },
+        {
+          heading: "Plan for safety and cleaning up",
+          body: [
+            "Think about crowd control, first aid, emergency exits and lost children. Provide bins and agree who will clear the space at the end, so the venue is left cleaner than you found it.",
+          ],
+        },
+      ],
+      conclusion:
+        "A good community event comes from preparation, teamwork and honesty about money. Start small, learn from each event and keep improving. People remember being brought together, not how expensive the decorations were.",
+    },
+  },
+  {
+    slug: "how-small-shops-can-prepare-for-the-december-rush",
+    title: "How Small Shops Can Prepare for the December Rush",
+    excerpt:
+      "Festive demand can be your best month of the year, or a stressful one. A checklist for stock, staffing, payments and customer service before the crowds arrive.",
+    category: "For Businesses",
+    readTime: "6 min read",
+    publishedAt: "December 7, 2026",
+    author: TEAM,
+    coverImage: "/images/market.jpg",
+    content: {
+      intro:
+        "December is busy for many Nigerian businesses. People travel, host guests, buy gifts and celebrate. For a small shop or service provider, that demand can bring a large share of the year's income, but only if you are ready. Running out of stock, missing orders and slow replies cost sales just when customers are most willing to spend.",
+      sections: [
+        {
+          heading: "Plan your stock from what sold last year",
+          body: [
+            "Look back at your own records or memory of previous festive seasons. Which items sold out first? Which ones stayed on the shelf? Order more of the first group early, before suppliers run short or raise prices, and avoid over-buying products that are slow movers.",
+            "If you make products to order, decide in advance how many orders you can handle per day and set a last-order date for delivery before Christmas.",
+          ],
+          keyTakeaway: "Your own sales history is the best guide to what to stock.",
+        },
+        {
+          heading: "Be realistic about your capacity",
+          body: [
+            "Taking on more orders than you can fulfil leads to late deliveries and unhappy customers. Be honest about turnaround times, and tell customers early about cut-off dates. It is better to say no to an order than to disappoint someone.",
+            "If you need extra help, arrange it ahead of time, and make sure helpers know your prices, your policies and how to treat customers.",
+          ],
+        },
+        {
+          heading: "Make paying you easy and safe",
+          body: [
+            "Offer clear payment options and write down the account details customers should use. For online orders, a protected payment method that holds the money until the customer receives the goods reassures new buyers who do not know you yet.",
+            "Keep a record of every order, payment and delivery so that you can quickly resolve any question.",
+          ],
+        },
+        {
+          heading: "Prepare for delivery problems",
+          body: [
+            "Roads and dispatch riders are busier at this time of year. Confirm addresses and phone numbers before sending an order, choose reliable riders, and give customers realistic delivery windows. A short message when an order is dispatched and when it is delivered avoids many complaints.",
+          ],
+        },
+        {
+          heading: "Keep answering messages",
+          body: [
+            "Customers often ask the same questions about prices, availability and delivery. Prepare short answers you can reuse, and try to reply quickly. A quick, polite reply is often what decides whether someone buys from you or from a competitor.",
+          ],
+        },
+        {
+          heading: "Look after your cash flow and your health",
+          body: [
+            "Set aside money for restocking in January, when sales are usually slower, and avoid spending all the festive income at once. Get enough rest as well, because a tired owner makes mistakes.",
+          ],
+        },
+      ],
+      conclusion:
+        "A successful December comes from planning: stock based on real sales, honest promises about delivery, easy and safe payment, and quick communication. Prepare now and you will be ready when the rush begins.",
+    },
+  },
 ];
