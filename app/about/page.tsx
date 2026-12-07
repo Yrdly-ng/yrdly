@@ -88,6 +88,78 @@ export default function AboutPage() {
             </article>
           </div>
         </section>
+        <section className="wrap section about-principles">
+          <p className="eyebrow">WHAT YRDLY DOES</p>
+          <div>
+            <article>
+              <span>01</span>
+              <h2>Buy and sell nearby.</h2>
+              <p>
+                People list items for sale or give them away, and buyers browse
+                what is close to them. Payments for marketplace orders are held
+                in escrow by our payment partner, Payluk, and released to the
+                seller only after the buyer confirms delivery.
+              </p>
+            </article>
+            <article>
+              <span>02</span>
+              <h2>Find local businesses and services.</h2>
+              <p>
+                Businesses and service providers such as salons, tradespeople
+                and shops have profiles with their services, photos and reviews.
+                Customers can book appointments in the app, and reviews are
+                only left after a completed booking.
+              </p>
+            </article>
+            <article>
+              <span>03</span>
+              <h2>Go to events and stay informed.</h2>
+              <p>
+                Organisers publish events and sell tickets with QR codes that
+                are checked at the gate. Neighbours can also share community
+                posts and safety alerts that are relevant to their area.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section className="wrap section about-principles">
+          <p className="eyebrow">THE PEOPLE BEHIND YRDLY</p>
+          <div>
+            <article>
+              <span>01</span>
+              <h2>Boluwatife Lasisi</h2>
+              <p>Founder.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h2>Victor Salami</h2>
+              <p>Founder.</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h2>Oluwaferanmi Oyelowo</h2>
+              <p>Founder and Chief Technology Officer. Builds and maintains the YRDLY web and mobile apps.</p>
+            </article>
+          </div>
+        </section>
+        <section className="wrap section about-principles">
+          <p className="eyebrow">THE COMPANY</p>
+          <div>
+            <article>
+              <span>01</span>
+              <h2>Yrdly Technologies Limited</h2>
+              <p>
+                Registered with the Corporate Affairs Commission of Nigeria
+                (RC 9267059) on 1 February 2026. Based in Oyo State, Nigeria,
+                and serving neighbourhoods across the country, starting with
+                Lagos.
+              </p>
+              <Link href="/contact" className="text-link">
+                Contact us ↗
+              </Link>
+            </article>
+          </div>
+        </section>
         <section className="wrap directory-promo">
           <div>
             <h2>A little closer starts with hello.</h2>

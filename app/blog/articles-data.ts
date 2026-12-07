@@ -1,3 +1,5 @@
+import { GUIDE_ARTICLES } from "./articles-guides";
+
 export interface BlogArticle {
   slug: string;
   title: string;
@@ -22,17 +24,17 @@ export interface BlogArticle {
   };
 }
 
-export const BLOG_ARTICLES: BlogArticle[] = [
+const CORE_ARTICLES: BlogArticle[] = [
   {
     slug: "how-escrow-payments-protect-buyers-and-sellers-nigeria",
     title: "How Escrow Payments Protect Buyers and Sellers in Local Nigerian Marketplaces",
-    excerpt: "Online scams and unfulfilled transactions remain major risks in peer-to-peer commerce. Learn how escrow technology creates 100% risk-free trade for Nigerian neighborhoods.",
+    excerpt: "Online scams and unfulfilled transactions remain major risks in peer-to-peer commerce. Learn how holding payment in escrow until delivery reduces the risk of trading with people you have never met.",
     category: "Security & Payments",
     readTime: "6 min read",
     publishedAt: "September 20, 2026",
     author: {
-      name: "Victor Salami & Boluwatife lasisi",
-      role: "Founder & Product Lead",
+      name: "Boluwatife Lasisi & Victor Salami",
+      role: "Founders, YRDLY",
       avatar: "/images/hero-community.jpg"
     },
     coverImage: "/images/trust.jpg",
@@ -45,16 +47,16 @@ export const BLOG_ARTICLES: BlogArticle[] = [
             "In traditional social media commerce across Nigeria, transactions rely heavily on trust. Buyers are commonly requested to 'pay before delivery', leaving them vulnerable to unfulfilled orders, fake items, or ghosting by unscrupulous vendors.",
             "On the flip side, sellers who agree to 'pay on delivery' frequently face buyer cancellations, invalid addresses, or refusal to pay after items have already been dispatched. This conflict creates unnecessary tension in local trading."
           ],
-          keyTakeaway: "Direct transfers without protection place 100% of the risk on either the buyer or the seller."
+          keyTakeaway: "Direct transfers without protection leave one side carrying most of the risk."
         },
         {
           heading: "How Escrow Technology Bridges the Gap",
           body: [
-            "An escrow system acts as a neutral financial vault that holds payment funds securely during a transaction. When a buyer places an order on Yrdly, their payment is deposited into a licensed escrow account managed via our payment partner, Payluk.",
-            "The seller receives immediate notification that funds are secured in escrow and proceeds to deliver the item or service. The funds remain locked until the buyer physical inspects the purchase and confirms satisfaction in the app.",
-            "Once confirmed, the escrow vault automatically releases the money into the seller's bank payout balance. Neither party can cheat the other."
+            "An escrow system acts as a neutral financial vault that holds payment funds securely during a transaction. When a buyer places an order on Yrdly, their payment is held in escrow by our payment partner, Payluk, instead of going straight to the seller.",
+            "The seller receives immediate notification that funds are secured in escrow and proceeds to deliver the item or service. The funds remain locked until the buyer physically inspects the purchase and confirms in the app that they received what they ordered.",
+            "Once confirmed, the escrow vault automatically releases the money into the seller's bank payout balance. If something goes wrong, the buyer can open a dispute instead of the money being gone for good."
           ],
-          keyTakeaway: "Escrow guarantees sellers get paid upon delivery while ensuring buyers only pay for what they inspect and approve."
+          keyTakeaway: "Escrow is designed so that sellers are paid once delivery is confirmed and buyers are not paying blind."
         },
         {
           heading: "Key Safety Protocols for Neighborhood Commerce",
@@ -66,7 +68,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           ]
         }
       ],
-      conclusion: "By combining local location verification with automated escrow technology, Yrdly ensures that buying secondhand goods or local services in Nigeria is safe, transparent, and hassle-free."
+      conclusion: "By combining local location verification with automated escrow technology, Yrdly aims to make buying secondhand goods or local services in Nigeria safer and more transparent. Escrow does not replace common sense, so keep following the safety habits above."
     }
   },
   {
@@ -151,3 +153,5 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     }
   }
 ];
+
+export const BLOG_ARTICLES: BlogArticle[] = [...GUIDE_ARTICLES, ...CORE_ARTICLES];
