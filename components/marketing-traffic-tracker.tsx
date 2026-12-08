@@ -91,6 +91,47 @@ function captureConsentedPageview(): void {
   });
 }
 
+
+function captureConsentedEvent(eventName: string, eventProperties: Record<string, string>): void {
+  const token = process.env.NEXT_PUBLIC_POSTHOG_KEY;
+  if (!token || !hasMeasurementConsent()) return;
+  if (!["yrdly.ng", "www.yrdly.ng"].includes(window.location.hostname)) return;
+
+  const sessionId = anonymousId(SESSION_ID_KEY);
+  const visitorId = anonymousId(VISITOR_ID_KEY);
+  if (!sessionId || !visitorId) return;
+
+  const path = safePagePath(window.location.pathname);
+  const endpoint = (process.env.NEXT_PUBLIC_POSTHOG_HOST || "").startsWith("https://eu")
+    ? "https://eu.i.posthog.com/capture/"
+    : "https://us.i.posthog.com/capture/";
+
+  void fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    keepalive: true,
+    body: JSON.stringify({
+      api_key: token,
+      event: eventName,
+      properties: {
+        distinct_id: visitorId,
+        $session_id: sessionId,
+        $current_url: "https://yrdly.ng" + path,
+        $host: "yrdly.ng",
+        $pathname: path,
+        $geoip_disable: true,
+        $process_person_profile: false,
+        app_platform: "web",
+        app_environment: "production",
+        website: "marketing",
+        ...eventProperties,
+      },
+    }),
+  }).catch(() => {
+    // Analytics cannot interfere with the marketing website.
+  });
+}
+
 /** Consent-gated, privacy-bounded website measurement in the same YRDLY
  * PostHog project as the web app. Does not set cross-domain analytics cookies.
  */
@@ -107,9 +148,42 @@ export function MarketingTrafficTracker() {
       captureConsentedPageview();
     };
 
+    const captureGooglePlayClick = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const anchor = event.target.closest<HTMLAnchorElement>(
+        '[data-yrdly-event="google_play_badge_click"]',
+      );
+      if (!anchor) return;
+
+      let destination: URL;
+      try {
+        destination = new URL(anchor.href);
+      } catch {
+        return;
+      }
+      if (
+        destination.hostname !== "play.google.com" ||
+        destination.pathname !== "/store/apps/details" ||
+        destination.searchParams.get("id") !== "com.yrdly"
+      ) return;
+
+      const placement = anchor.dataset.yrdlyPlacement;
+      if (placement !== "homepage_install" && placement !== "footer") return;
+
+      captureConsentedEvent("google_play_badge_click", {
+        link_url: destination.toString(),
+        link_text: "Get it on Google Play",
+        placement,
+      });
+    };
+
     capture();
     window.addEventListener("yrdly:cookie-consent", capture);
-    return () => window.removeEventListener("yrdly:cookie-consent", capture);
+    document.addEventListener("click", captureGooglePlayClick, true);
+    return () => {
+      window.removeEventListener("yrdly:cookie-consent", capture);
+      document.removeEventListener("click", captureGooglePlayClick, true);
+    };
   }, [pathname]);
 
   return null;

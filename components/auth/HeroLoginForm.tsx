@@ -1,12 +1,13 @@
 "use client";
 
+import { APP_URL, appHandoffUrl } from "@/lib/app-handoff";
 import { useState } from "react";
 import { supabaseAuthClient } from "@/lib/supabase-auth-client";
 import { appendMarketingOAuthAttribution, marketingSignupAttribution } from "@/lib/acquisition";
 import { reportMarketingNewAccount } from "@/lib/signup-events";
 import { Loader2, Mail, Eye, EyeOff, AlertTriangle } from "lucide-react";
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://app.yrdly.ng";
+
 // The marketing site's own callback URL so the shared cookie is set correctly
 const OAUTH_REDIRECT =
   typeof window !== "undefined"
@@ -120,12 +121,12 @@ export function HeroLoginForm({
         await reportMarketingNewAccount(signUpData.user.id, 'email', attribution);
 
         if (signUpData?.session) {
-          window.location.href = `${APP_URL}/onboarding/profile`;
+          window.location.href = appHandoffUrl(signUpData.session, "/onboarding/profile");
         } else {
           window.location.href = `${APP_URL}/onboarding/verify-email?email=${encodeURIComponent(email)}`;
         }
       } else {
-        const { error: signInError } =
+        const { data: signInData, error: signInError } =
           await supabaseAuthClient.auth.signInWithPassword({
             email,
             password,
@@ -148,7 +149,7 @@ export function HeroLoginForm({
           return;
         }
 
-        window.location.href = `${APP_URL}/home`;
+        window.location.href = appHandoffUrl(signInData?.session, "/home");
       }
     } catch (err) {
       setError("An unexpected error occurred.");

@@ -108,7 +108,19 @@ export default function CookiePolicyPage() {
 
             <div>
               <h2 className="font-display" style={{ fontSize: "1.25rem", fontWeight: 600, color: "var(--fg)", marginBottom: "0.75rem" }}>
-                3. How to Manage &amp; Control Cookies
+                3. Advertising Cookies (Google AdSense)
+              </h2>
+              <p style={P}>
+                Public content pages on yrdly.ng may display advertisements served by Google AdSense. Google, as a third-party vendor, uses cookies to serve ads based on your prior visits to this website and other websites on the internet. Google&apos;s use of advertising cookies enables it and its partners to serve ads to you based on your visit to our site and/or other sites.
+              </p>
+              <p style={{ ...P, marginTop: "0.75rem" }}>
+                Ads are not shown on sign-in, sign-up or email-preference screens, or inside the signed-in app. You can opt out of personalised advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noreferrer" style={{ color: "var(--green-text)", textDecoration: "underline" }}>Google Ads Settings</a>, and you can read how Google uses information from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer" style={{ color: "var(--green-text)", textDecoration: "underline" }}>policies.google.com/technologies/partner-sites</a>.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="font-display" style={{ fontSize: "1.25rem", fontWeight: 600, color: "var(--fg)", marginBottom: "0.75rem" }}>
+                4. How to Manage &amp; Control Cookies
               </h2>
               <p style={{ ...P, marginBottom: "1rem" }}>
                 You have the right to control and manage how cookies are stored on your device. Most web browsers allow you to manage cookie settings through their preferences menu:
@@ -135,7 +147,7 @@ export default function CookiePolicyPage() {
 
             <div>
               <h2 className="font-display" style={{ fontSize: "1.25rem", fontWeight: 600, color: "var(--fg)", marginBottom: "0.75rem" }}>
-                4. Related Policies &amp; Contact Information
+                5. Related Policies &amp; Contact Information
               </h2>
               <p style={P}>
                 For complete information on how we handle personal data, please read our full{" "}

@@ -5,9 +5,9 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { supabaseAuthClient } from '@/lib/supabase-auth-client';
 import { marketingOAuthAttribution } from '@/lib/acquisition';
 import { reportMarketingNewAccount } from '@/lib/signup-events';
+import { appHandoffUrl } from '@/lib/app-handoff';
 import { Loader2, CheckCircle2, AlertTriangle } from 'lucide-react';
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://app.yrdly.ng';
 
 function CallbackHandler() {
   const router = useRouter();
@@ -65,12 +65,10 @@ function CallbackHandler() {
                 // emitted once for this fresh user, not for routine sign-ins.
                 await reportMarketingNewAccount(session.user.id, 'google', source);
               }
-              window.location.href = isNewUser
-                ? `${APP_URL}/onboarding/profile`
-                : `${APP_URL}/home`;
+              window.location.href = appHandoffUrl(session, isNewUser ? '/onboarding/profile' : '/home');
             })().catch(() => {
               // Attribution outages never strand a successfully signed-in user.
-              window.location.href = `${APP_URL}/home`;
+              window.location.href = appHandoffUrl(session, '/home');
             });
           }, 1000);
           subscription.unsubscribe();

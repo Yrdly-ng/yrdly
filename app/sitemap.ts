@@ -1,7 +1,10 @@
 import type { MetadataRoute } from 'next';
-import { BLOG_ARTICLES } from './blog/articles-data';
+import { getAllArticles } from '@/lib/blog-posts';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const BLOG_ARTICLES = await getAllArticles();
   const baseUrl = 'https://yrdly.ng';
   const blogUrls: MetadataRoute.Sitemap = BLOG_ARTICLES.map((article) => ({
     url: `${baseUrl}/blog/${article.slug}`,

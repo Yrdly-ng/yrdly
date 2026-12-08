@@ -554,3 +554,164 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Approved YRDLY small-business participants — homepage showcase */
+.participating-showcase {
+  padding: 26px 0 8px;
+}
+.participating-showcase-inner {
+  position: relative;
+}
+.participating-showcase-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+.participating-showcase-heading h2 {
+  margin: 5px 0 0;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  line-height: 1.05;
+  color: var(--fg);
+}
+.participating-showcase-heading p {
+  max-width: 340px;
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+.participating-showcase-slide {
+  position: relative;
+  display: flex;
+  min-height: clamp(260px, 34vw, 390px);
+  overflow: hidden;
+  isolation: isolate;
+  align-items: end;
+  border-radius: 22px;
+  background: #183b28;
+  color: #fff;
+  text-decoration: none;
+}
+.participating-showcase-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.participating-showcase-image img {
+  object-fit: cover;
+  object-position: center;
+  transition: transform .7s ease;
+}
+.participating-showcase-slide:hover .participating-showcase-image img {
+  transform: scale(1.035);
+}
+.participating-showcase-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(7, 24, 14, .88) 0%, rgba(7, 24, 14, .54) 52%, rgba(7, 24, 14, .08) 100%), linear-gradient(0deg, rgba(0,0,0,.28), transparent 55%);
+}
+.participating-showcase-copy {
+  max-width: 620px;
+  padding: clamp(24px, 5vw, 54px);
+}
+.participating-showcase-copy .eyebrow {
+  color: #c9f3c5;
+}
+.participating-showcase-copy h3 {
+  margin: 10px 0 8px;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1;
+  color: #fff;
+}
+.participating-showcase-copy p {
+  max-width: 540px;
+  margin: 0;
+  color: rgba(255,255,255,.86);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.participating-showcase-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 22px;
+  border-radius: 999px;
+  padding: 11px 17px;
+  background: #82db7e;
+  color: #102516;
+  font-size: .85rem;
+  font-weight: 700;
+}
+.participating-showcase-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+}
+.participating-showcase-controls p {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: .78rem;
+}
+.participating-showcase-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.participating-showcase-actions button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-card);
+  color: var(--fg);
+  cursor: pointer;
+}
+.participating-showcase-actions button:hover {
+  border-color: var(--green);
+  color: var(--green-text);
+}
+.participating-showcase-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 8px;
+}
+.participating-showcase-dots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: var(--fg-subtle);
+}
+.participating-showcase-dots button[aria-current="true"] {
+  width: 22px;
+  background: var(--green);
+}
+@media (max-width: 640px) {
+  .participating-showcase { padding-top: 18px; }
+  .participating-showcase-heading { display: block; }
+  .participating-showcase-heading p { margin-top: 9px; }
+  .participating-showcase-slide { min-height: 300px; border-radius: 17px; }
+  .participating-showcase-shade {
+    background: linear-gradient(0deg, rgba(7,24,14,.92) 0%, rgba(7,24,14,.62) 58%, rgba(7,24,14,.06) 100%);
+  }
+  .participating-showcase-copy { padding: 22px; }
+  .participating-showcase-copy h3 { font-size: 2.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .participating-showcase-image img { transition: none; }
+}
