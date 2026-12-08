@@ -591,4 +591,230 @@ export const GUIDE_ARTICLES: BlogArticle[] = [
         "A successful December comes from planning: stock based on real sales, honest promises about delivery, easy and safe payment, and quick communication. Prepare now and you will be ready when the rush begins.",
     },
   },
+  {
+    slug: "how-to-spot-a-fake-online-business-or-service-provider",
+    title: "How to Spot a Fake Online Business or Service Provider",
+    excerpt:
+      "Stolen photos, pressure to pay upfront and accounts that appeared last week. The warning signs that help you avoid fake sellers and fake service providers.",
+    category: "Safety",
+    readTime: "6 min read",
+    publishedAt: "December 7, 2026",
+    author: TEAM,
+    coverImage: "/images/trust.jpg",
+    content: {
+      intro:
+        "Anyone can open a page, post some photos and call themselves a business. Most small businesses online are real and hardworking, but a few exist only to collect deposits and disappear. You do not need technical skills to protect yourself. You only need to know which signs to look for and to take a few minutes before you pay.",
+      sections: [
+        {
+          heading: "Check how long the business has existed and what it has done",
+          body: [
+            "A profile created last week with a long list of impressive work deserves a second look. Scroll back through the history. Real businesses usually have a trail of posts, customer comments and activity that builds up over months.",
+            "Look for customers who tag the business or mention it in their own words. A few honest comments from people who clearly received something are worth more than hundreds of generic compliments.",
+          ],
+          keyTakeaway: "A real business leaves a trail over time. A brand-new account with perfect results needs extra care.",
+        },
+        {
+          heading: "Test the photos",
+          body: [
+            "Stolen pictures are one of the most common signs. Save a photo and search for it with a reverse image search tool. If the same picture appears under a different business name or on a foreign shopping site, be suspicious.",
+            "Look at whether the photos match each other. If the work looks like it was made in several different workshops, or the watermark of another business is partly visible, the pictures probably are not theirs.",
+          ],
+        },
+        {
+          heading: "Be wary of pressure and unusual payment requests",
+          body: [
+            "Scammers hurry you. They say only two items are left, or that the price ends today, or that someone else is about to pay. They also tend to ask you to pay in ways that cannot be reversed, such as to a personal account that differs from the business name, or through a gift card.",
+            "Ask for the business name on the account before you send money, and pay through a protected method when one is available. A genuine seller will understand if you want the money held until you have received what you paid for.",
+          ],
+        },
+        {
+          heading: "Ask simple questions and see how they answer",
+          body: [
+            "Ask where the business is based, how long delivery will take, what happens if the item is faulty and whether you can see the item first. A real seller can answer these in plain words. Evasive answers, copied replies and a refusal to speak on a call are warning signs.",
+            "If you can, visit the shop or workshop, or meet in a public place to check the item before paying.",
+          ],
+        },
+        {
+          heading: "If you suspect a scam",
+          body: [
+            "Stop communicating, keep screenshots of the conversation, the profile and any payment proof, and report the account on the platform where you found it. If you have already paid, contact your bank quickly with the details. The sooner you act, the better the chance of recovering your money.",
+          ],
+        },
+      ],
+      conclusion:
+        "Take a few minutes to check the history, test the photos, watch for pressure and ask plain questions. Those few minutes cost nothing and prevent most online scams.",
+    },
+  },
+  {
+    slug: "what-to-do-when-a-sale-goes-wrong-resolving-disputes-fairly",
+    title: "What to Do When a Sale Goes Wrong: Resolving Disputes Fairly",
+    excerpt:
+      "The item is not as described, the buyer says it never arrived, or the seller will not reply. A calm step-by-step approach to sorting out a disagreement.",
+    category: "Buying Guides",
+    readTime: "6 min read",
+    publishedAt: "December 7, 2026",
+    author: TEAM,
+    coverImage: "/images/market-2.jpg",
+    content: {
+      intro:
+        "Most transactions go smoothly, but sometimes something goes wrong. An item arrives damaged, a delivery is late, or the buyer and seller remember the agreement differently. How you respond in the first few days often decides whether you resolve the problem quickly or end up in a long argument.",
+      sections: [
+        {
+          heading: "Stay calm and gather the facts",
+          body: [
+            "Before sending an angry message, collect the evidence: the original listing, the conversation, the agreed price, proof of payment, delivery details and photos or videos of the problem. Note the dates. A clear timeline is the strongest thing you can bring to any discussion.",
+          ],
+        },
+        {
+          heading: "Contact the other person politely and specifically",
+          body: [
+            "Write a short message that says what you ordered, what happened and what you would like, such as a replacement, a repair or a refund. Attach your photos. Many problems are honest mistakes, and a polite, specific message gets a better response than an accusation.",
+            "Give a reasonable time to reply, such as 24 to 48 hours, and say when you will take the matter further.",
+          ],
+          keyTakeaway: "State the problem, the evidence and the solution you want, in one calm message.",
+        },
+        {
+          heading: "Keep communication on the platform or in writing",
+          body: [
+            "Written messages create a record. If you speak on the phone, send a follow-up message summarising what was agreed. This protects both sides if the memory of the conversation later differs.",
+          ],
+        },
+        {
+          heading: "Use the protections available to you",
+          body: [
+            "If you paid through a method that holds the money until you confirm receipt, do not confirm until you are satisfied, and raise the dispute within the time allowed. Read the rules for your platform so that you do not miss a deadline.",
+            "If the platform offers a dispute process, submit your evidence clearly and respond quickly to any questions. A decision is easier when both sides provide complete information.",
+          ],
+        },
+        {
+          heading: "Know when to escalate",
+          body: [
+            "If the other person stops responding, refuses a fair solution or you believe you have been defrauded, report the account to the platform and, for serious cases or large amounts, to the police or consumer protection authorities. Keep copies of everything.",
+          ],
+        },
+        {
+          heading: "Prevent the next dispute",
+          body: [
+            "Agree the details in writing before payment: the condition, the price, the delivery cost and the timeline. Take photos when you hand over or receive an item. Most disputes come from unclear expectations, and clarity at the start prevents them.",
+          ],
+        },
+      ],
+      conclusion:
+        "A calm, evidence-based approach resolves most disputes. Collect proof, state what you want, use the protections available and escalate only when you must. Clear agreements at the start help even more.",
+    },
+  },
+  {
+    slug: "student-guide-to-buying-and-selling-safely-around-campus",
+    title: "A Student Guide to Buying and Selling Safely Around Campus",
+    excerpt:
+      "Textbooks, mattresses, laptops and room essentials. How students can save money, earn some, and stay safe when trading with other students.",
+    category: "Community",
+    readTime: "6 min read",
+    publishedAt: "December 7, 2026",
+    author: TEAM,
+    coverImage: "/images/hero-community.jpg",
+    content: {
+      intro:
+        "Every semester, students need things that others are ready to let go of: textbooks, fans, mattresses, kettles, laptops and clothes. Buying and selling within the campus community can save money and keep useful items in use. It works best when students are careful about price, safety and honesty.",
+      sections: [
+        {
+          heading: "Start with what is easy to sell",
+          body: [
+            "Items that are in constant demand sell fastest: current course textbooks and notes, small appliances, bedding, storage containers and clothes in good condition. Sell near the end of a semester, when graduating students are clearing out, and buy near the start, when new students arrive.",
+          ],
+        },
+        {
+          heading: "Price fairly",
+          body: [
+            "Check what similar items are going for around campus and price slightly below the new price for items in good condition. Mention anything that is damaged or missing. Fair, honest listings sell faster and avoid arguments in a community where everyone knows everyone.",
+          ],
+        },
+        {
+          heading: "Meet in safe, familiar places",
+          body: [
+            "Use busy places such as the student centre, a library entrance, a cafeteria or the main gate during the day. Avoid meeting alone in hostels or dark corners, particularly for expensive items. Take a friend along and tell someone where you are going.",
+            "Test electronics before you pay. Switch on the laptop, check the battery, charger and ports, and make sure the device is not locked to someone else's account.",
+          ],
+          keyTakeaway: "Busy place, daylight, a friend, and test before you pay.",
+        },
+        {
+          heading: "Be careful with payment",
+          body: [
+            "Never release an item because of a screenshot of a transfer. Wait until the money is in your account. As a buyer, avoid paying in full for something you have not seen, particularly from a stranger who is not on your campus. Use a protected payment method when one is available.",
+          ],
+        },
+        {
+          heading: "Avoid stolen or restricted items",
+          body: [
+            "Be cautious about very cheap phones and laptops, items without boxes or receipts, and sellers who cannot explain where an item came from. Buying stolen property can get you into trouble. Do not buy or sell items that are not allowed by your institution.",
+          ],
+        },
+        {
+          heading: "Support each other",
+          body: [
+            "Many students pass things on for free to juniors or give away items at the end of the year. Join your campus community groups, share useful tips and report scams so that others can avoid them.",
+          ],
+        },
+      ],
+      conclusion:
+        "Trading around campus can be convenient and affordable for everyone. Price fairly, meet in safe places, test before paying and be honest about the condition. Those habits keep the student community trusting and useful.",
+    },
+  },
+  {
+    slug: "how-to-price-your-services-as-an-artisan-or-freelancer",
+    title: "How to Price Your Services as an Artisan or Freelancer",
+    excerpt:
+      "Charging too little hurts you; charging too much loses jobs. A practical way for tailors, caterers, photographers, technicians and freelancers to set fair prices.",
+    category: "For Businesses",
+    readTime: "6 min read",
+    publishedAt: "December 7, 2026",
+    author: TEAM,
+    coverImage: "/images/community-banner.jpg",
+    content: {
+      intro:
+        "Many skilled people in Nigeria undercharge because they worry about losing customers. The result is a busy schedule and little profit. Good pricing is not about being the cheapest. It is about covering your costs, paying yourself fairly, and making sure customers understand the value they receive.",
+      sections: [
+        {
+          heading: "Know your real costs",
+          body: [
+            "List everything a job costs you: materials, transport, data, electricity, tools that wear out, helpers and rent for your space. Many people forget to include their own time. Add up a typical month so that you know the minimum you must earn just to keep going.",
+          ],
+        },
+        {
+          heading: "Decide what your time is worth",
+          body: [
+            "Think about how many hours you can realistically work and how many of those are paid. A job that takes two hours of work may also take another hour of travel, messages and preparation. Price for the whole time, not only the visible work.",
+          ],
+          keyTakeaway: "Include materials, travel, preparation and your own time, not only the finished work.",
+        },
+        {
+          heading: "Look at what others charge, then position yourself",
+          body: [
+            "Find out what similar providers in your area charge for comparable work. Do not copy the lowest price. If your quality, speed or reliability is better, you can charge more, and you can explain why. If you are newer, a slightly lower introductory rate with a clear end date can help you build a record.",
+          ],
+        },
+        {
+          heading: "Be clear about what the price includes",
+          body: [
+            "Write down what the customer gets: what work, how many revisions, what materials, what delivery time. Say what costs extra, such as rush jobs or changes after approval. Clear scope prevents arguments about cost later.",
+            "For larger jobs, ask for a deposit before starting and agree stages of payment. This protects both sides.",
+          ],
+        },
+        {
+          heading: "Handle bargaining without undercutting yourself",
+          body: [
+            "Decide your lowest acceptable price in advance. Instead of simply cutting the price, offer a smaller scope, a longer timeline or a payment plan. Customers often accept a fair explanation more readily than a dramatic discount.",
+          ],
+        },
+        {
+          heading: "Review your prices regularly",
+          body: [
+            "Costs change, especially materials and transport. Review your prices every few months, and tell existing customers politely when you adjust them. Raising prices a little as your skills and reputation grow is normal.",
+          ],
+        },
+      ],
+      conclusion:
+        "Fair pricing starts with knowing your costs and the value of your time, then looking at the market and being clear about what is included. It keeps your business healthy and builds trust with customers who understand what they are paying for.",
+    },
+  },
 ];
